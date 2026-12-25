@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to talk to your AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#000800;--soft:#6c4d2d;--gold:#b28900;--line:#ece6da;--block:#faf8f4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.in{width:100%;max-width:620px}
+.label{font-size:13px;color:var(--soft);margin:0 0 18px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 20px}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(28px,4.5vw,38px)}
+p{margin:0 0 16px}
+ol,ul{margin:0;padding-left:1.2em}
+li{margin:0 0 12px}
+.prompt{background:var(--block);border-left:2px solid var(--gold);padding:22px 24px;margin:8px 0 14px;font-size:17px;line-height:1.7;white-space:pre-wrap}
+.copy{display:inline-flex;align-items:center;gap:8px;font:600 15px Montserrat,sans-serif;color:#fff;background:var(--gold);border:0;border-radius:999px;padding:12px 26px;min-height:46px;cursor:pointer;box-shadow:0 2px 8px rgba(178,137,0,.25);transition:background .15s,transform .15s}
+.copy::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center/contain no-repeat}
+.copy:hover{background:#9c7b34;transform:translateY(-1px)}
+.copy:active{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){.copy{transition:none}.copy:hover{transform:none}}
+.copy:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.where li b{font-weight:600}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px 20px;max-width:668px;width:100%;margin:0 auto}
+nav button{font:500 15px Montserrat,sans-serif;color:var(--ink);background:none;border:0;min-height:44px;min-width:64px;cursor:pointer}
+nav button:disabled{color:#c9c2b6;cursor:default}
+#count{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-live="polite"></main>
+<nav>
+  <button id="prev" type="button">Back</button>
+  <span id="count"></span>
+  <button id="next" type="button">Next</button>
+</nav>
+<script>
+{
+const P = [
+  {k:'cover'},
+  {k:'text', label:'The prompt formula', title:'Five parts make a strong prompt', html:'<ol><li><b>Role:</b> who your AI should be while it helps.</li><li><b>Goal:</b> the task, plus what "done" looks like.</li><li><b>Context:</b> the facts it can\u2019t guess.</li><li><b>Examples:</b> a sample of your writing or of what good looks like.</li><li><b>Format:</b> the shape, length and channel.</li></ol>'},
+  {k:'prompt', label:'The prompt formula', title:'All five parts together', text:'Act as an expert email copywriter. Please write one follow-up email to a webinar lead. She asked about pricing and then went quiet, and my clients are small business owners who like simple answers. Here are two emails I wrote that sound like me: [paste]. Keep it under 120 words, warm, with one clear next step.'},
+  {k:'text', label:'Top tips', title:'Talk to it like a smart new team member', html:'<ul><li>Speak instead of typing, because detail makes the answer good.</li><li>Treat the first answer as a draft and shape it with feedback.</li><li>Ask, \u201cWhat do you need from me to do this well?\u201d</li><li>Let it interview you, one question at a time.</li><li>Give a few clear facts rather than fifty pages.</li><li>Save what you want it to remember in your agents file.</li><li>Look at any change before it is saved.</li></ul>'},
+  {k:'prompt', label:'Update your AI\u2019s instructions', title:'New habit', text:'Please update your instructions so that you always ask me whether to add our conversation to my ddd-log before we finish. Show me the new wording before you save it.'},
+  {k:'prompt', label:'Update your AI\u2019s instructions', title:'Checking the current rules', text:'What do your current instructions say about [topic]? Explain it to me in plain words.'},
+  {k:'prompt', label:'Update your AI\u2019s instructions', title:'Something that keeps going wrong', text:'You keep [describe the problem]. Find which instruction is causing it, suggest a fix, and wait for my yes before you change anything.'},
+  {k:'prompt', label:'Update your AI\u2019s instructions', title:'Making a one-time request permanent', text:'I liked how you handled that. Turn it into a rule in my agents file so you do it this way in every chat.'},
+  {k:'prompt', label:'Update your AI\u2019s instructions', title:'Removing a rule', text:'Please take the rule about [topic] out of my instructions, leave everything else exactly as it is, and tell me what you removed.'},
+  {k:'text', label:'Adjust your agents file or AI Master Key\u2122', title:'Where does each change belong?', html:'<ul class="where"><li><b>Your agents file:</b> how your AI should behave every time, such as spelling, tone, logging and asking before saving.</li><li><b>Your AI Master Key\u2122:</b> facts about you, your offers, your clients and your brand.</li><li><b>A skill:</b> the saved steps for a task you repeat often.</li></ul>'},
+  {k:'prompt', label:'Adjust your agents file or AI Master Key\u2122', title:'Reading it back', text:'Read my agents file and tell me in five short bullets what it asks you to do.'},
+  {k:'prompt', label:'Adjust your agents file or AI Master Key\u2122', title:'Adding a rule in the right place', text:'Please add this rule to my agents file: [your rule]. Put it in the section where it fits best, keep every other rule exactly as it is, and show me the change before you save it.'},
+  {k:'prompt', label:'Adjust your agents file or AI Master Key\u2122', title:'Updating a fact everywhere', text:'My [offer, price or bio] has changed, and here is the new version: [paste]. Find every file in my AI Master Key\u2122 that mentions the old version, list them for me, and wait for my yes before you update any of them.'},
+  {k:'prompt', label:'Adjust your agents file or AI Master Key\u2122', title:'A quick tidy-up', text:'Check my agents file for rules that repeat or contradict each other, list what you find, and suggest a cleaner version for me to approve.'},
+  {k:'prompt', label:'Change something that already exists', title:'Shaping a draft', text:'This is close. Keep the opening, make the middle half as long, and end with one clear next step.'},
+  {k:'prompt', label:'Change something that already exists', title:'Bringing your voice back', text:'Something feels off, because this doesn\u2019t sound like me yet. Here are two things I wrote: [paste]. Rewrite it so it matches how I naturally speak.'},
+  {k:'prompt', label:'Change something that already exists', title:'Finding the cause', text:'That answer missed the mark. What went wrong, and how could I have asked you more clearly?'},
+  {k:'prompt', label:'Change something that already exists', title:'Changing a file you already have', text:'Open [file name] in my AI Master Key\u2122 and change [this part] to [new version]. Leave everything else as it is, and show me the before and after.'},
+  {k:'prompt', label:'Change something that already exists', title:'Keeping a good change', text:'I love this version. Please save the change we just made as a rule in my agents file so you do it this way from now on.'},
+  {k:'prompt', label:'Create something new', title:'Asking for the best approach first', text:'I want an agent that can [describe the job]. What is the best way for me to prompt you to create an agents file for this area of expertise? Ask me anything you need to know first.'},
+  {k:'prompt', label:'Create something new', title:'Building the agent itself', text:'Act as an expert agent architect. I want a digital agent for [role] whose main outcome is [result]. Interview me one question at a time, then write its agents file with who it is, its main goal, its tasks, the knowledge it needs from my AI Master Key\u2122, how it should sound, what it may do on its own and what needs my approval. Do not invent anything about my business. Show me the draft before you save it.'},
+  {k:'prompt', label:'Create something new', title:'Turning a task you repeat into a skill', text:'We are going to do [task] together. Pay attention to my corrections and preferences as we go. When I\u2019m happy with the result, turn our process into a reusable skill with its steps, quality standards and common mistakes, and save it where my agents file says skills belong.'},
+  {k:'prompt', label:'Create something new', title:'Adding new knowledge to your AI Master Key\u2122', text:'Interview me one question at a time about [topic, such as my signature offer]. Turn my answers into a new, clearly named file for my AI Master Key\u2122, and ask me where to save it before you do.'},
+  {k:'text', label:'From John Lee\u2019s AI Implementation Masterclass', title:'Build an agent one job at a time', html:'<ol><li>Decide the one job and what done looks like.</li><li>Write short rules in its agents file.</li><li>Give it a job description with its goal and limits.</li><li>Teach it by letting it interview you.</li><li>Turn tasks you repeat into skills.</li><li>Connect only the tools it truly needs.</li><li>Test it on a real task while you watch.</li><li>Schedule it only once it works reliably.</li></ol>'}
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const deck = document.getElementById('deck');
+deck.innerHTML = P.map((p,i) => {
+  if (p.k === 'cover') return `<section class="page"><div class="in"><p class="label">A prompt guide for your AI Master Key\u2122</p><h1>How to talk to your AI</h1><p>One idea on each page. Read it, copy it, and make it yours by filling in the brackets.</p></div></section>`;
+  if (p.k === 'text') return `<section class="page"><div class="in"><p class="label">${esc(p.label)}</p><h2>${esc(p.title)}</h2>${p.html}</div></section>`;
+  return `<section class="page"><div class="in"><p class="label">${esc(p.label)}</p><h2>${esc(p.title)}</h2><div class="prompt" id="p${i}">${esc(p.text)}</div><button class="copy" type="button" data-i="${i}">Copy prompt</button></div></section>`;
+}).join('');
+const pages = [...deck.children];
+const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+let cur = 0;
+const show = i => { cur = Math.max(0, Math.min(pages.length - 1, i)); pages[cur].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'nearest', inline:'start'}); ui(); };
+const ui = () => { count.textContent = `${cur + 1} of ${pages.length}`; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1; };
+prev.addEventListener('click', () => show(cur - 1));
+next.addEventListener('click', () => show(cur + 1));
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+let t;
+deck.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { cur = Math.round(deck.scrollLeft / deck.clientWidth); ui(); }, 80); });
+deck.addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  const text = document.getElementById('p' + b.dataset.i).textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('p' + b.dataset.i)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press copy'; }
+  setTimeout(() => { b.textContent = 'Copy prompt'; }, 1800);
+});
+ui();
+}
+</script>
+</body>
+</html>
