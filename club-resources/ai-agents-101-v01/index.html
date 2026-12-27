@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents 101</title>
+<meta name="claude:search" content="A light, one-idea-per-page lesson on how to set up an AI agent in ChatGPT or Claude. Readers move through pages with Next and Back, tap to learn the six things every agent project needs, pick which agent has one clear job, see an input, AI magic and output example, and finish with a tick-box setup checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#000800;--soft:#6c4d2d;--gold:#b28900;--line:#ece6da;--block:#faf8f4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:48px 24px;overflow-y:auto}
+.in{width:100%;max-width:620px;margin:auto 0}
+.label{font-size:13px;color:var(--soft);margin:0 0 18px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 20px}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(28px,4.5vw,38px)}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:1.2em}
+li{margin:0 0 12px}
+b{font-weight:600}
+.note{font-size:14px;color:var(--soft)}
+.tapme{font-weight:600;color:var(--gold)}
+.block{background:var(--block);border-left:2px solid var(--gold);padding:20px 22px;margin:8px 0 14px;font-size:17px;line-height:1.7;min-height:7.6em}
+.block b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:21px;margin-bottom:4px}
+.go{display:inline-flex;align-items:center;gap:8px;font:600 15px Montserrat,sans-serif;color:#fff;background:var(--gold);border:0;border-radius:999px;padding:12px 26px;min-height:46px;cursor:pointer;box-shadow:0 2px 8px rgba(178,137,0,.25);transition:background .15s,transform .15s}
+.go:hover{background:#9c7b34;transform:translateY(-1px)}
+.go:active{transform:translateY(0)}
+.go.alt{background:#fff;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.go.alt:hover{background:var(--block)}
+.go.alt[aria-pressed=true]{background:var(--gold);color:#fff}
+.gos{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.pick{display:block;width:100%;text-align:left;font:500 16px/1.5 Montserrat,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--gold);border-radius:14px;padding:16px 20px;margin:0 0 12px;cursor:pointer;transition:background .15s}
+.pick:hover{background:var(--block)}
+.pick span{display:block;font:400 21px "Playfair Display",Georgia,serif;margin-bottom:2px}
+.pick[aria-pressed=true]{background:var(--block);border-width:2px;padding:15px 19px}
+.answer{min-height:5.4em;margin:4px 0 0}
+.steps{list-style:none;padding:0;margin:0 0 8px}
+.steps li{border-left:2px solid var(--gold);padding:4px 0 4px 18px;margin:0 0 16px}
+.steps li b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:21px}
+.steps .ex{display:block;color:var(--soft);font-size:15px;min-height:1.65em}
+.ticks{list-style:none;padding:0}
+.ticks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ticks input{appearance:none;width:22px;height:22px;margin:2px 0 0;border:1.5px solid var(--gold);border-radius:6px;flex:none;display:grid;place-items:center;cursor:pointer;background:#fff}
+.ticks input:checked{background:var(--gold)}
+.ticks input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.cheer{min-height:26px;font-weight:600;color:var(--gold);margin:0}
+.go:focus-visible,.pick:focus-visible,.ticks input:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px 20px;max-width:668px;width:100%;margin:0 auto}
+nav button{font:500 15px Montserrat,sans-serif;color:var(--ink);background:none;border:0;min-height:44px;min-width:64px;cursor:pointer}
+nav button:disabled{color:#c9c2b6;cursor:default}
+#count{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.go,.pick{transition:none}.go:hover{transform:none}.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+  <section class="page"><div class="in">
+    <p class="label">AI Agents 101</p>
+    <h1>Every agent gets its own home</h1>
+    <p>An AI agent works best when it lives in its own project, has the right files inside it, and owns one main job. This works the same way in ChatGPT and in Claude.</p>
+    <div class="gos"><button class="go" type="button" id="start">Start the lesson</button></div>
+    <p class="note">Tap Next at the bottom, or swipe, to move from page to page.</p>
+  </div></section>
+
+  <section class="page"><div class="in">
+    <p class="label">Lesson 1 of 3</p>
+    <h2>One agent, one project</h2>
+    <p>Give every agent its own project, whether you build it in ChatGPT or in Claude. When several agents share one project, their rules and files get mixed up, and the answers start to wander.</p>
+    <p>A project of its own keeps each agent clear about who it is and what it is there to do.</p>
+  </div></section>
+
+  <section class="page"><div class="in">
+    <p class="label">Lesson 2 of 3</p>
+    <h2>Six things go inside</h2>
+    <p>Every project-agent needs the same six things. <span class="tapme">Tap each one to see what it does.</span></p>
+    <div class="gos" id="six"></div>
+    <div class="block" id="sixText" aria-live="polite"><b>Pick one above</b>Its job shows up right here.</div>
+    <p class="note" id="sixSeen">0 of 6 seen</p>
+  </div></section>
+
+  <section class="page"><div class="in">
+    <p class="label">Quick check</p>
+    <h2>One main job</h2>
+    <p>An agent with ONE main task-role stays focused and gives you sharper work. <span class="tapme">Tap the agent you think is set up well.</span></p>
+    <button class="pick" type="button" id="pickA" aria-pressed="false"><span>Agent A</span>Writes my emails, plans my week, designs my logo and answers my clients.</button>
+    <button class="pick" type="button" id="pickB" aria-pressed="false"><span>Agent B</span>Turns my client call notes into a follow-up email.</button>
+    <p class="answer" id="answer" aria-live="polite"></p>
+    <p class="note">Both agents are made-up examples.</p>
+  </div></section>
+
+  <section class="page"><div class="in">
+    <p class="label">Lesson 3 of 3</p>
+    <h2>Input, AI magic &amp; output</h2>
+    <p>Your agent needs to know exactly what it gets, what it does with it, and what it gives back. <span class="tapme">Tap Show an example to see it in action.</span></p>
+    <ul class="steps">
+      <li><b>Input</b>This is everything you hand your agent, like call notes, a file or an idea.<span class="ex" id="e0"></span></li>
+      <li><b>AI magic</b>Here your agent works on it, following its AGENTS file, examples and templates.<span class="ex" id="e1"></span></li>
+      <li><b>Output</b>Your agent hands back a finished piece, ready for you to review.<span class="ex" id="e2"></span></li>
+    </ul>
+    <div class="gos"><button class="go" type="button" id="showEx">Show an example</button></div>
+    <p class="note">The examples are made up.</p>
+  </div></section>
+
+  <section class="page"><div class="in">
+    <p class="label">Checklist</p>
+    <h2>Your agent setup checklist</h2>
+    <p>Tick each box as you set up your agent.</p>
+    <ul class="ticks" id="ticks"></ul>
+    <p class="cheer" id="cheer" aria-live="polite"></p>
+  </div></section>
+
+</main>
+<nav>
+  <button id="prev" type="button">Back</button>
+  <span id="count"></span>
+  <button id="next" type="button">Next</button>
+</nav>
+<script>
+{
+const $ = id => document.getElementById(id);
+const SIX = [
+  ['AGENTS file', "This is the agent's rulebook, telling it who it is, what it does and how it should work and sound."],
+  ['README file', 'Think of it as a quick welcome note for people that explains what the agent does, what to give it and what comes back.'],
+  ['Knowledge base', 'Your knowledge base is the library of files the agent reads so it knows your business, your voice and your facts.'],
+  ['Examples, good & bad', 'Good and bad samples show the agent what great work looks like and what to steer away from.'],
+  ['Templates or skills', 'Ready-made formats and step-by-step methods keep the work coming out the same way every time.'],
+  ['ONE main task-role', 'Each agent owns one single job from start to finish, and that focus is what keeps it sharp.']
+];
+const EX = [
+  ['Example: notes from a client call.', 'Example: it finds the decisions, the next steps and who owns each one.', 'Example: a follow-up email in your voice, ready to review and send.'],
+  ['Example: one idea you want to share this week.', 'Example: it shapes the idea with your voice and your favorite post template.', 'Example: a draft post with a caption, ready for your final touch.']
+];
+const TICKS = ['My agent has its own project.', 'An AGENTS file is in place.', 'A README file explains how to use it.', 'Its knowledge base is added.', 'Good and bad examples are included.', 'Templates or skills are ready.', 'ONE main task-role is chosen.', 'Its input, AI magic and output are clear.'];
+
+const deck = $('deck'), pages = [...deck.children];
+const prev = $('prev'), next = $('next'), count = $('count');
+let cur = 0;
+const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show = i => { cur = Math.max(0, Math.min(pages.length - 1, i)); pages[cur].scrollIntoView({behavior: reduce() ? 'auto' : 'smooth', block:'nearest', inline:'start'}); ui(); };
+const ui = () => { count.textContent = `${cur + 1} of ${pages.length}`; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1; };
+prev.addEventListener('click', () => show(cur - 1));
+next.addEventListener('click', () => show(cur + 1));
+$('start').addEventListener('click', () => show(1));
+addEventListener('keydown', e => { if (e.target.matches && e.target.matches('input')) return; if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+let t;
+deck.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { cur = Math.round(deck.scrollLeft / deck.clientWidth); ui(); }, 80); });
+
+/* six things */
+const seen = new Set();
+$('six').innerHTML = SIX.map((s, i) => `<button class="go alt" type="button" data-six="${i}" aria-pressed="false">${s[0]}</button>`).join('');
+$('six').addEventListener('click', e => {
+  const b = e.target.closest('[data-six]'); if (!b) return;
+  const i = +b.dataset.six; seen.add(i);
+  $('six').querySelectorAll('[data-six]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const box = $('sixText'); box.textContent = '';
+  const h = document.createElement('b'); h.textContent = SIX[i][0]; box.append(h, SIX[i][1]);
+  $('sixSeen').textContent = seen.size === 6 ? 'All 6 seen. Tap Next to keep going.' : `${seen.size} of 6 seen`;
+});
+
+/* one job */
+const pick = which => {
+  $('pickA').setAttribute('aria-pressed', which === 'A');
+  $('pickB').setAttribute('aria-pressed', which === 'B');
+  $('answer').textContent = which === 'A'
+    ? 'Agent A is juggling four jobs at once. Give each of those jobs its own agent and its own project, and every one of them gets sharper.'
+    : 'Agent B is the one! It owns one clear job, so it always knows what to do and what good looks like.';
+};
+$('pickA').addEventListener('click', () => pick('A'));
+$('pickB').addEventListener('click', () => pick('B'));
+
+/* input, magic, output */
+let ex = -1;
+$('showEx').addEventListener('click', () => {
+  ex = (ex + 1) % EX.length;
+  EX[ex].forEach((s, j) => { $('e' + j).textContent = s; });
+  $('showEx').textContent = 'Show another example';
+});
+
+/* checklist */
+$('ticks').innerHTML = TICKS.map((s, j) => `<li><label><input type="checkbox" id="tick${j}" data-tick="${j}"><span>${s}</span></label></li>`).join('');
+const ticks = [...deck.querySelectorAll('[data-tick]')];
+deck.addEventListener('change', e => {
+  if (!e.target.matches('[data-tick]')) return;
+  const n = ticks.filter(x => x.checked).length;
+  $('cheer').textContent = n === ticks.length ? 'Your agent is ready to get to work!' : `${n} of ${ticks.length} done`;
+});
+ui();
+}
+</script>
+</body>
+</html>
