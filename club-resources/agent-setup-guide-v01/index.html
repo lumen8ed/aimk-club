@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent setup guide</title>
+<meta name="claude:search" content="A light, one-step-per-page guide for setting up an AI agent in Claude or ChatGPT. Readers move through pages with Next and Back, tick a short before-you-start list, follow one step at a time, and copy ready-made prompts to wake up, test, schedule and change their agents. Also called an agent setup deck or setup walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#000800;--soft:#6c4d2d;--gold:#b28900;--line:#ece6da;--block:#faf8f4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:48px 24px;overflow-y:auto}
+.in{width:100%;max-width:620px;margin:auto 0}
+.label{font-size:13px;color:var(--soft);margin:0 0 18px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 20px}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(28px,4.5vw,38px)}
+p{margin:0 0 16px}
+ol,ul{margin:0 0 16px;padding-left:1.2em}
+li{margin:0 0 12px}
+li b,p b{font-weight:600}
+.note{font-size:14px;color:var(--soft)}
+.prompt{background:var(--block);border-left:2px solid var(--gold);padding:22px 24px;margin:8px 0 14px;font-size:17px;line-height:1.7;white-space:pre-wrap}
+.copy,.go{display:inline-flex;align-items:center;gap:8px;font:600 15px Montserrat,sans-serif;color:#fff;background:var(--gold);border:0;border-radius:999px;padding:12px 26px;min-height:46px;cursor:pointer;box-shadow:0 2px 8px rgba(178,137,0,.25);transition:background .15s,transform .15s}
+.copy::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center/contain no-repeat}
+.copy:hover,.go:hover{background:#9c7b34;transform:translateY(-1px)}
+.copy:active,.go:active{transform:translateY(0)}
+.go.alt{background:#fff;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.go.alt:hover{background:var(--block)}
+.gos{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.skip{font:500 14px Montserrat,sans-serif;color:var(--gold);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ticks{list-style:none;padding:0}
+.ticks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ticks input{appearance:none;width:22px;height:22px;margin:2px 0 0;border:1.5px solid var(--gold);border-radius:6px;flex:none;display:grid;place-items:center;cursor:pointer;background:#fff}
+.ticks input:checked{background:var(--gold)}
+.ticks input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.cheer{min-height:26px;font-weight:600;color:var(--gold);margin:0}
+.copy:focus-visible,.go:focus-visible,.skip:focus-visible,.ticks input:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px 20px;max-width:668px;width:100%;margin:0 auto}
+nav button{font:500 15px Montserrat,sans-serif;color:var(--ink);background:none;border:0;min-height:44px;min-width:64px;cursor:pointer}
+nav button:disabled{color:#c9c2b6;cursor:default}
+#count{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.copy,.go{transition:none}.copy:hover,.go:hover{transform:none}.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-live="polite"></main>
+<nav>
+  <button id="prev" type="button">Back</button>
+  <span id="count"></span>
+  <button id="next" type="button">Next</button>
+</nav>
+<script>
+{
+const MK = 'AI Master Key\u2122';
+const P = [
+  {k:'cover'},
+  {k:'text', label:'Meet your agents', title:'Four agents, one dream team', html:'<ul><li><b>Reggie:</b> renames your files so every name says what it is.</li><li><b>Regina:</b> moves new files into the folder where they belong.</li><li><b>Martha:</b> adds tags to your notes so they are easy to find.</li><li><b>Sherlock:</b> finds any file, quote or lesson you ask for.</li></ul><p class="note">Regina\u2019s files call her Transporter, and Martha\u2019s files call her Schema. Same agents, different names.</p>'},
+  {k:'check', label:'Before you start', title:'Tick these off first'},
+  {k:'text', label:'Before you start', title:'What it costs', html:'<ul><li><b>Claude:</b> projects work on every plan, even Free. Scheduled tasks need a paid plan.</li><li><b>ChatGPT:</b> projects work on every plan. Free holds 5 files per project, Plus holds 25 and Pro holds 40.</li></ul><p class="note">About 15 minutes per agent.</p>'},
+
+  {k:'text', id:'claude', label:'In Claude \u00b7 Step 1 of 6', title:'Give your agent its own home', html:'<p>Click <b>Projects</b> in the left sidebar, then click <b>New project</b>.</p><p>Name it with the agent\u2019s name and job, like \u201cReggie \u2022 File Renaming Agent.\u201d</p><p class="note">See a <b>Project coordinator</b> switch? Anri keeps it on.</p>'},
+  {k:'text', label:'In Claude \u00b7 Step 2 of 6', title:'Link its folder', html:'<p>Click <b>Link local folder</b>.</p><p>Open your '+MK+', then <b>Context Intelligence</b>, then <b>AI Teams</b>, and pick the agent\u2019s folder.</p><p class="note">See <b>Add Google Drive folder</b> instead? Click it and search for the folder name.</p>'},
+  {k:'text', label:'In Claude \u00b7 Step 3 of 6', title:'Add its knowledge files', html:'<p>Under <b>Context</b>, click <b>+</b>.</p><p>Open the same folder, select every file in its <b>context</b>, <b>operations</b> and <b>profile</b> folders, and click <b>Open</b>.</p><p>Click <b>Create project</b>.</p>'},
+  {k:'text', label:'In Claude \u00b7 Step 4 of 6', title:'Paste its instructions', html:'<p>Open the agent\u2019s <b>AGENTS.md</b> file and copy all of it.</p><p>In your project, click <b>Context</b>, then <b>Instructions</b>, paste, and click <b>Save</b>.</p><p class="note">Can\u2019t find Instructions there? Click the gear icon, then <b>Project settings</b>, <b>General</b> and <b>Project instructions</b>. Older projects show a <b>Set project instructions</b> button.</p>'},
+  {k:'prompt', label:'In Claude \u00b7 Step 5 of 6', title:'Wake it up', before:'<p>Open the agent\u2019s activation prompt file, copy everything below the line, paste it into the chat and press Enter.</p><p class="note">See blanks in it? Paste this next:</p>', text:'Use what you know about me from my '+MK+' to fill in the blanks in this activation prompt, and ask me one question at a time for anything you can\u2019t find.'},
+  {k:'text', label:'In Claude \u00b7 Step 6 of 6', title:'Save its setup answers', html:'<p>Your agent shows you its setup answers and asks before it saves them. Say yes.</p><p>If it says it can\u2019t edit a file it didn\u2019t make, reply \u201cYes, please create a version 2.\u201d</p><p class="note">Each time AGENTS.md changes, paste the new text into Instructions again.</p>', skip:true},
+
+  {k:'text', id:'gpt', label:'In ChatGPT \u00b7 Step 1 of 4', title:'Give your agent its own home', html:'<p>Point at <b>Projects</b> in the sidebar and click <b>+</b>.</p><p>Type the agent\u2019s name, like \u201cReggie \u2022 File Renaming Agent,\u201d and click <b>Create project</b>.</p>'},
+  {k:'text', label:'In ChatGPT \u00b7 Step 2 of 4', title:'Add three folders', html:'<p>In the ChatGPT desktop app, open the project\u2019s menu, click <b>Edit project</b>, then <b>Add folder</b> for each of these:</p><ol><li>The agent\u2019s folder</li><li>Your decision and discussion log folder</li><li>Your whole '+MK+' folder</li></ol><p class="note">Click <b>Trust</b> if ChatGPT asks.</p>'},
+  {k:'text', label:'In ChatGPT \u00b7 Step 3 of 4', title:'Paste its instructions', html:'<p>Copy all of the agent\u2019s <b>AGENTS.md</b> file.</p><p>In your project, click <b>\u2022\u2022\u2022</b> in the top-right corner, then <b>Project settings</b>. Paste into <b>Instructions</b> and save.</p>'},
+  {k:'prompt', label:'In ChatGPT \u00b7 Step 4 of 4', title:'Wake it up', before:'<p>Copy everything below the line in the activation prompt file, paste it into the chat and press Enter. Say yes when it asks to save its setup answers.</p><p class="note">See blanks in it? Paste this next:</p>', text:'Use what you know about me from my '+MK+' to fill in the blanks in this activation prompt, and ask me one question at a time for anything you can\u2019t find.'},
+
+  {k:'prompt', id:'test', label:'Test it', title:'Ask what it can do', text:'We\u2019re new to working together. Please explain in simple words what you do, what you don\u2019t do, and ten things I can ask you, with an example of how to ask each one.'},
+  {k:'prompt', label:'Test it', title:'Run its report card', text:'Please run your validation-tests.md with me, one test at a time, and fill in the results log as we go.'},
+  {k:'prompt', label:'Test relay \u00b7 Leg 1', title:'Reggie renames it', before:'<p class="note">Pass one test file from agent to agent. Swap the brackets for your own words.</p>', text:'Reggie, please look at [file name] in [folder]. Show me a preview of a better name, and wait for my okay before you rename it.'},
+  {k:'prompt', label:'Test relay \u00b7 Leg 2', title:'Regina moves it', text:'Regina, I just dropped [new file name] into my file depository. Please move it to the right folder in my '+MK+' and tell me where it went.'},
+  {k:'prompt', label:'Test relay \u00b7 Leg 3', title:'Martha tags it', text:'Martha, please look at [file name]. It doesn\u2019t have properties yet, so show me a preview of the properties and tags you\u2019d add, and wait for my okay.'},
+  {k:'prompt', label:'Test relay \u00b7 Leg 4', title:'Sherlock finds it', text:'Sherlock, I\u2019m looking for a file that has the word [word] in it, and maybe [second word]. Please list the file names and the folders they live in.'},
+
+  {k:'text', label:'Put it on a schedule', title:'Test first, then schedule', html:'<p>Once your agent\u2019s answers look right for a few days, it can run on its own. Anri tested hers for 14 days first.</p><p>In Claude, paste the next prompt into that agent\u2019s project chat.</p><p class="note">Sherlock doesn\u2019t need a schedule. Ask whenever you\u2019re hunting for something.</p>'},
+  {k:'prompt', label:'Put it on a schedule', title:'Reggie, every 24 hours', text:'Please schedule a task that runs every 24 hours. Look for new files in [folder], rename only the kinds of files I said you may rename on your own, put everything else in my needs-review register, and save a log.'},
+  {k:'prompt', label:'Put it on a schedule', title:'Regina, every 6 hours', text:'Please open your scheduled run prompt in your context folder and set it up as a scheduled task that checks my file depository every 6 hours.'},
+  {k:'prompt', label:'Put it on a schedule', title:'Martha, every 24 hours', text:'Please open your scheduled metadata preview prompt in your context folder and set it up as a scheduled task that runs every 24 hours.'},
+
+  {k:'prompt', label:'Change it anytime', title:'Just tell it what you want', before:'<p>You never have to open the files. Say what you want instead, and it updates its own instructions.</p>', text:'I don\u2019t love how you\u2019re doing [this]. I\u2019d like [this] instead, please. Update your instructions so you remember it from now on, and always work from the latest version.'},
+  {k:'text', label:'Change it anytime', title:'When it offers a version 2', html:'<p>Your AI won\u2019t edit or delete a file it didn\u2019t make, so it offers a version 2 instead.</p><ol><li>Say yes.</li><li>Paste the new AGENTS.md into Instructions.</li><li>Want the old file gone? Ask Sherlock where it lives and delete it yourself.</li></ol>'},
+
+  {k:'prompt', label:'What\u2019s next', title:'If something isn\u2019t working', before:'<p>Check three things first: the folder is unzipped, all of AGENTS.md sits in Instructions, and Google Drive is connected. Still stuck? Paste this:</p>', text:'Something isn\u2019t working. Please check your setup, test the links you were given, and tell me in simple words what\u2019s missing and how to fix it.'},
+  {k:'text', label:'Share your creations & wins', title:'Show us your relay!', html:'<p>Share a screenshot in the community and tell us how much time, energy or peace of mind your agents gave back to you.</p><p>We never know if what we make could end up being a game changer for someone else!</p>'}
+];
+const TICKS = ['I downloaded my agent folders from the community.','I unzipped every folder and deleted the zip files.','My agent folders sit in my '+MK+', inside Context Intelligence, then AI Teams.','I can see AGENTS.md and the activation prompt in each folder.','Google Drive is connected in Claude or ChatGPT.'];
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const deck = document.getElementById('deck');
+deck.innerHTML = P.map((p,i) => {
+  const head = `<p class="label">${esc(p.label||'')}</p><h2>${esc(p.title||'')}</h2>`;
+  if (p.k === 'cover') return `<section class="page"><div class="in"><p class="label">A setup guide for your ${MK}</p><h1>Set up your agents</h1><p>One step on each page. Pick your AI tool, follow along, and copy any prompt with one tap.</p><div class="gos"><button class="go" type="button" data-jump="claude">Start in Claude</button><button class="go alt" type="button" data-jump="gpt">Start in ChatGPT</button></div></div></section>`;
+  if (p.k === 'check') return `<section class="page"><div class="in">${head}<ul class="ticks">${TICKS.map((t,j)=>`<li><label><input type="checkbox" data-tick="${j}"><span>${esc(t)}</span></label></li>`).join('')}</ul><p class="cheer" id="cheer" aria-live="polite"></p></div></section>`;
+  const skip = p.skip ? `<button class="skip" type="button" data-jump="test">Using only Claude? Skip to testing</button>` : '';
+  if (p.k === 'text') return `<section class="page"><div class="in">${head}${p.html}${skip}</div></section>`;
+  return `<section class="page"><div class="in">${head}${p.before||''}<div class="prompt" id="p${i}">${esc(p.text)}</div><button class="copy" type="button" data-i="${i}">Copy prompt</button></div></section>`;
+}).join('');
+const pages = [...deck.children];
+const jumpTo = {}; P.forEach((p,i) => { if (p.id) jumpTo[p.id] = i; });
+const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+let cur = 0;
+const reduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show = i => { cur = Math.max(0, Math.min(pages.length - 1, i)); pages[cur].scrollIntoView({behavior: reduce() ? 'auto' : 'smooth', block:'nearest', inline:'start'}); ui(); };
+const ui = () => { count.textContent = `${cur + 1} of ${pages.length}`; prev.disabled = cur === 0; next.disabled = cur === pages.length - 1; };
+prev.addEventListener('click', () => show(cur - 1));
+next.addEventListener('click', () => show(cur + 1));
+addEventListener('keydown', e => { if (e.target.matches && e.target.matches('input')) return; if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+let t;
+deck.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { cur = Math.round(deck.scrollLeft / deck.clientWidth); ui(); }, 80); });
+const ticks = [...deck.querySelectorAll('[data-tick]')], cheer = document.getElementById('cheer');
+deck.addEventListener('change', e => { if (!e.target.matches('[data-tick]')) return; const n = ticks.filter(x => x.checked).length; cheer.textContent = n === ticks.length ? 'You\u2019re ready! Tap Next.' : `${n} of ${ticks.length} done`; });
+deck.addEventListener('click', async e => {
+  const j = e.target.closest('[data-jump]'); if (j) { show(jumpTo[j.dataset.jump]); return; }
+  const b = e.target.closest('.copy'); if (!b) return;
+  const el = document.getElementById('p' + b.dataset.i);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press copy'; }
+  setTimeout(() => { b.textContent = 'Copy prompt'; }, 1800);
+});
+ui();
+}
+</script>
+</body>
+</html>
