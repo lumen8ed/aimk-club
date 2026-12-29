@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Meet Your AI Master Key™ | AI Master Key™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F6F2;--ivory-deep:#F0EEE7;--espresso:#1D1311;--gold:#B8A050;--gold-soft:#D8C98A;--forest:#203226;--line:#E3DFD3;--white:#fff;--soft:#5b5650;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;background:#fff}
+body{color:var(--espresso);font-family:'Montserrat',sans-serif;font-weight:500;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 48px}
+.crest{text-align:center;margin-bottom:12px;line-height:0}.crest svg{width:26px;height:26px}
+.eyebrow{text-align:center;font-family:'Dancing Script',cursive;font-weight:600;color:var(--gold);font-size:24px;margin:0 0 2px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;margin:0}
+h1{text-align:center;font-size:38px;line-height:1.2;letter-spacing:.5px;margin-bottom:8px}
+.subhead{text-align:center;color:var(--soft);max-width:500px;margin:0 auto 26px}
+.divider{width:64px;height:1.5px;background:var(--gold);margin:0 auto 26px}
+.rail{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dot.active{background:var(--gold);transform:scale(1.3)}.dot.done{background:var(--forest)}
+.step{display:none}.step.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 30px}
+.step-label{font-family:'Eyesome Script','Dancing Script',cursive;font-size:33px;line-height:1.2;display:block;margin-bottom:14px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;outline:none}
+.intro{color:var(--soft);margin:0 0 22px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{border-radius:8px;padding:13px 26px;min-height:46px;font:600 12px 'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:var(--espresso);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:active{transform:scale(.98)}.btn-ghost{background:transparent}.btn-full{width:100%}
+.btn:hover{border-color:var(--espresso)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px}
+.field small{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;font:500 15px/1.5 'Montserrat',sans-serif;background:var(--ivory);color:var(--espresso);resize:vertical}
+.field textarea{min-height:58px}
+.field input::placeholder,.field textarea::placeholder{color:#7d776c}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.btn:focus-visible,a:focus-visible,.row:focus-within,.choice:focus-visible,.prompt:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.prompt{background:#FBF8EE;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:18px 20px;margin:0 0 16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow-y:auto}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;background:var(--ivory)}
+.row input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid var(--gold);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}
+.row input:checked{background:var(--gold)}.row input:checked::after{content:"";width:5px;height:10px;border:solid var(--espresso);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row .t{flex:1}.row b{display:block;font-weight:600}.row span span{font-size:13px;color:var(--soft)}
+.row a{font-weight:600;color:var(--espresso);text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap;padding:8px 0}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--ivory);font-weight:600;font-size:14px;display:grid;place-items:center}
+code{font:600 14px ui-monospace,Menlo,monospace;background:var(--ivory-deep);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice{text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;background:var(--ivory);padding:24px 22px}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--gold);background:#FBF8EE}
+.choice h3{font-size:21px;color:var(--forest);margin-bottom:6px}
+.choice p{margin:0;color:var(--soft);font-size:14px}
+.out{border:1.5px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.out h3{font-size:20px;color:var(--forest);margin-bottom:8px}.out p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.count{display:inline-block;margin-top:12px;background:var(--ivory-deep);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--forest)}
+.credit{font-size:13px;color:var(--soft);margin:16px 0 0}
+.status{min-height:24px;margin:10px 0 0;font-weight:600;color:var(--forest);font-size:14px;text-align:center}
+@media(max-width:560px){.wrap{padding:28px 16px 40px}h1{font-size:30px}.card{padding:26px 18px}.choices{grid-template-columns:1fr}.btn{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mini{margin-bottom:22px}.mini h3{font:700 14px 'Montserrat',sans-serif;color:var(--forest);margin-bottom:8px}
+.mini .prompt{margin-bottom:10px;padding:14px 18px}.mini:last-of-type{margin-bottom:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pill{font:600 13px 'Montserrat',sans-serif;color:var(--espresso);background:var(--ivory);border:1.5px solid var(--line);border-radius:30px;padding:9px 16px;min-height:44px;cursor:pointer}
+.pill:hover{border-color:var(--gold)}.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.pill:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.tip{color:var(--soft);font-size:14px;margin:14px 0 22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.pill{font:600 13px 'Montserrat',sans-serif;color:var(--espresso);background:var(--ivory);border:1.5px solid var(--line);border-radius:30px;padding:9px 18px;min-height:44px;cursor:pointer}
+.pill:hover{border-color:var(--gold)}.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}.pill:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.know{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.know li{display:flex;gap:12px;align-items:center;background:var(--ivory);border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:14.5px;font-weight:600}
+.know i{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:700 13px 'Montserrat',sans-serif;color:var(--espresso)}.on .know li{border-color:var(--gold);background:#FBF8EE}.on .know i{background:var(--gold)}
+.say{background:#FBF8EE;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:16px 20px;margin:0}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.tile{background:var(--ivory);border:1.5px solid var(--line);border-radius:14px;padding:16px}.seven .tile:last-child{grid-column:1/-1}
+.tile svg{width:28px;height:28px;display:block;margin-bottom:10px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.tile h3{font:500 20px 'Playfair Display',serif;color:var(--forest);line-height:1.25;margin-bottom:2px}.tile b{display:block;font-size:14px;margin-bottom:4px}.tile p{margin:0;font-size:14px;color:var(--soft)}
+.path{list-style:none;margin:0 0 18px;padding:0;position:relative}.path::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:1.5px;background:var(--gold)}.path li{position:relative;padding:7px 0 7px 54px;min-height:50px}.path i{position:absolute;left:0;top:8px;width:36px;height:36px;border-radius:50%;background:var(--forest);color:#fff;font:600 14px 'Montserrat',sans-serif;display:grid;place-items:center}.path b{display:block;color:var(--forest)}.path span{font-size:14px;color:var(--soft)}
+.spots{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none}.spot{display:flex;gap:12px;align-items:flex-start;background:var(--ivory);border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}.spot:has(input:checked){border-color:var(--gold);background:#FBF8EE}
+.spot input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--gold);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}.spot input:checked{background:var(--gold)}.spot input:checked::after{content:"";width:5px;height:10px;border:solid var(--espresso);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}.spot input:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.spot b{display:block;font-size:14.5px;line-height:1.35}.spot span span{display:block;font-size:13px;color:var(--soft)}.found{font-weight:600;color:var(--forest);margin:0}
+@media(max-width:400px){.boxes,.know{grid-template-columns:1fr}}
+.root{display:flex;align-items:center;gap:12px;background:var(--forest);color:#fff;border-radius:14px;padding:14px 16px}.root svg,.tr summary svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
+.tr{margin:0 0 18px 18px;padding:12px 0 0 18px;border-left:1.5px solid var(--gold)}.tr details{position:relative;background:var(--ivory);border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px}.tr details::before{content:"";position:absolute;left:-20px;top:32px;width:18px;height:1.5px;background:var(--gold)}.tr details[open]{border-color:var(--gold);background:#FBF8EE}
+.tr summary{display:flex;align-items:center;gap:12px;padding:12px 40px 12px 14px;cursor:pointer;list-style:none;min-height:52px;position:relative}.tr summary::-webkit-details-marker{display:none}.tr summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:500 22px 'Montserrat',sans-serif;color:var(--gold)}.tr details[open] summary::after{content:"\2212"}.tr summary:focus-visible{outline:2px solid var(--espresso);outline-offset:3px;border-radius:12px}
+.tr summary b{display:block;font-size:15px;line-height:1.3}.tr code{font-size:12px;overflow-wrap:anywhere}.tr details>p{margin:0;padding:0 16px 10px;font-size:14px}.tr ul{list-style:none;margin:0;padding:0 16px 14px}.tr li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;align-items:start;padding:7px 0;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}.tr li code{justify-self:start}
+.help7{list-style:none;margin:0 0 18px;padding:0}.help7 li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.help7 li:first-child{border-top:1px solid var(--line)}.help7 svg{width:28px;height:28px;flex:none;margin-top:2px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.help7 h3{font:500 19px 'Playfair Display',serif;color:var(--forest);line-height:1.3}.help7 h3 small{font:600 13px 'Montserrat',sans-serif;color:var(--soft);margin-left:6px}.help7 p{margin:2px 0 0;font-size:14.5px}
+@media(max-width:480px){.tr{margin-left:8px;padding-left:14px}.tr details::before{left:-16px;width:14px}.help7 h3 small{display:block;margin-left:0}}
+@media(max-width:400px){.tr li{grid-template-columns:1fr;gap:3px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" fill="#B8A050"/></svg></div>
+<p class="eyebrow">the you multiplier</p>
+<h1>Meet Your AI Master Key™</h1>
+<p class="subhead">Amplify your intelligence with AI that understands you.</p>
+<div class="divider"></div>
+<div class="rail" id="rail" role="img"></div>
+<section class="step"><div class="card">
+<span class="step-label">step one</span>
+<h2>Picture a New Intern</h2>
+<p class="intro">You walk outside, find a brand-new graduate, and say, “You’re smart. Come help me run my business.”</p>
+<div class="pills" role="group" aria-label="Compare"><button class="pill" type="button" data-v="a" aria-pressed="true">Day one</button><button class="pill" type="button" data-v="b" aria-pressed="false">With your AI Master Key™</button></div><div data-show="a"><p>Your intern is smart, but nobody has told them:</p><ul class="know"><li><i aria-hidden="true">?</i>Who your customers are</li><li><i aria-hidden="true">?</i>What you believe</li><li><i aria-hidden="true">?</i>How you work</li><li><i aria-hidden="true">?</i>What you would never do</li></ul><p class="say">By lunchtime, you are correcting everything. That is what using AI can feel like, because it knows a lot about the world and still needs to know about yours.</p></div><div data-show="b" class="on" hidden><p>Now your intern can look it up:</p><ul class="know"><li><i aria-hidden="true">✓</i>Who your customers are</li><li><i aria-hidden="true">✓</i>What you believe</li><li><i aria-hidden="true">✓</i>How you work</li><li><i aria-hidden="true">✓</i>What you would never do</li></ul><p class="say">You explain it once, then build on it as you grow. Your support finally has a place to start.</p></div>
+<div class="nav-row"><span></span><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step two</span>
+<h2>Give Your AI a Home Base</h2>
+<p class="intro">Your knowledge gets one home, and your AI can learn from it.</p>
+<p class="say" style="margin-bottom:18px">Your AI Master Key™ is a home base that the people and AI helping you can learn from. Think of it as <b>your AI brain</b>.</p><div class="boxes "><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg><h3>It remembers</h3><p>Your ideas, decisions, and stories have one home.</p></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><h3>It moves with you</h3><p>Give Claude, ChatGPT, or another AI access to the same files.</p></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v6M8 21h8"/></svg><h3>It is a mirror</h3><p>See your own patterns, and check ideas against your values.</p></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10M12 14c-4 0-7-2-7-7 4 0 7 2 7 7zM12 11c0-4 3-7 7-7 0 5-3 7-7 7z"/></svg><h3>It grows with you</h3><p>When your vision changes, you can update it.</p></div></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step three</span>
+<h2>Look Inside the Folder Tree</h2>
+<p class="intro">It is one organized folder, like a filing cabinet for your brain. Tap a folder to open it.</p>
+<div class="root"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>Your AI Master Key™</b></div><div class="tr"><details name="tree"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Start Here</b><code>00-start-here</code></span></summary><p>The guide. It shows you and your AI how to build and use everything.</p><ul><li><code>Onboarding</code><span>Step-by-step guides to get you going</span></li><li><code>05-extraction-prompts</code><span>Prompts that gather what your AI knows</span></li><li><code>06-interview-prompts</code><span>Questions that fill in the gaps</span></li><li><code>my-progress</code><span>The place you left off</span></li></ul></details><details name="tree" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Core Source of Truth</b><code>01-core-source-of-truth</code></span></summary><p>What is true today. You review it, and your AI works from it.</p><ul><li><code>01-identity</code><span>Who you are</span></li><li><code>02-audience</code><span>Who you serve</span></li><li><code>03-business</code><span>What you do</span></li><li><code>04-approach</code><span>How you do it</span></li><li><code>05-ecosystem</code><span>Where you show up</span></li><li><code>06-ai</code><span>Who helps you</span></li><li><code>07-guardrails</code><span>Your non-negotiables</span></li></ul></details><details name="tree"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Context Intelligence</b><code>02-context-intelligence</code></span></summary><p>The history. It keeps the documents, stories, and decisions behind what is true today.</p><ul><li><code>00-inbox</code><span>New ideas and drafts for you to review</span></li><li><code>01 to 07</code><span>The same seven parts, with your proof and examples</span></li><li><code>08-decision-and-discussion-log</code><span>What you decided, and why</span></li><li><code>09-rag-and-masterminds</code><span>Books, courses, and mentors you learn from</span></li></ul></details><details name="tree"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>File Depository</b><code>03-file-depository</code></span></summary><p>The drop-off spot. New files wait here until they are sorted.</p><ul><li><code>Five boxes</code><span>Learning, clients, brand, examples, and unsure</span></li></ul></details></div><p class="say">Your story lives in <b>Context Intelligence</b>. The answer your AI should use today lives in your <b>Core Source of Truth</b>.</p>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step four</span>
+<h2>See How It Helps Your Business</h2>
+<p class="intro">Your knowledge has seven parts. Here is what each one does for you as an entrepreneur.</p>
+<ul class="help7"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg><div><h3>Identity<small>Who you are</small></h3><p>Emails, posts, and bios start out sounding like you.</p></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .900 3 2.900 3 5.500"/></svg><div><h3>Audience<small>Who you serve</small></h3><p>Content can use the words your customers really say.</p></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><div><h3>Business<small>What you do</small></h3><p>Offers and details come from one current place, so you correct less.</p></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg><div><h3>Approach<small>How you do it</small></h3><p>A helper can follow your own steps when you hand over a task.</p></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><h3>Ecosystem<small>Where you show up</small></h3><p>Each post can fit the place where it will live.</p></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M2 13v2M22 13v2"/></svg><div><h3>AI Teams<small>Who helps you</small></h3><p>Every AI helper knows its job, and when to ask you.</p></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Guardrails<small>Your non-negotiables</small></h3><p>Banned words, promises, and private topics are written down before the work begins.</p></div></li></ul><p class="say">When your knowledge has a home, you no longer have to be the one who remembers, explains, and carries everything.</p>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step five</span>
+<h2>Follow the Path</h2>
+<p class="intro">You build the brain first, one lesson at a time.</p>
+<ol class="path"><li><i aria-hidden="true">1</i><b>Extraction</b><span>What does AI already know about you?</span></li><li><i aria-hidden="true">2</i><b>Interview</b><span>What does it still need to know about you?</span></li><li><i aria-hidden="true">3</i><b>Collection</b><span>What knowledge exists outside of your AI?</span></li><li><i aria-hidden="true">4</i><b>Connection</b><span>How do your AI Master Key™ and your AI start talking?</span></li><li><i aria-hidden="true">5</i><b>Obsidian</b><span>How can you see your brain in one space?</span></li><li><i aria-hidden="true">6</i><b>Testing</b><span>Does your AI Master Key™ work the way you want?</span></li><li><i aria-hidden="true">7</i><b>AI Agent Support</b><span>Who helps you take care of it?</span></li></ol><p class="say">Next comes <b>Amplify Your AI Master Key™</b>, where you go deeper into each of the seven parts. Ready? Open the <b>Extraction</b> lesson.</p>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button></div>
+</div></section>
+</main>
+<script>
+const steps=[...document.querySelectorAll('.step')],rail=document.getElementById('rail');let cur=0;
+function go(n,focus=true){cur=Math.max(0,Math.min(steps.length-1,n));steps.forEach((s,i)=>s.classList.toggle('active',i===cur));rail.innerHTML=steps.map((_,i)=>`<div class="dot ${i===cur?'active':i<cur?'done':''}"></div>`).join('');rail.setAttribute('aria-label',`Step ${cur+1} of ${steps.length}`);document.dispatchEvent(new CustomEvent('step',{detail:cur}));if(focus){const h=steps[cur].querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}}
+async function copyText(t){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)return true;try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-copy]');if(!b)return;if(b.dataset.copy){const p=document.getElementById(b.dataset.copy);const ok=await copyText(p.textContent);const l=b.dataset.label||(b.dataset.label=b.textContent);if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied!':'Selected, now press copy';setTimeout(()=>b.textContent=l,2000);return}go(cur+(b.dataset.go==='next'?1:b.dataset.go==='back'?-1:0)) });
+go(0,false);
+const b=[...document.querySelectorAll('[data-v]')];b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));document.querySelectorAll('[data-show]').forEach(e=>e.hidden=e.dataset.show!==x.dataset.v)}));
+</script>
+</body>
+</html>
