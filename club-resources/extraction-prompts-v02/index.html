@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Extract What Your AI Already Knows | AI Master Key™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F6F2;--ivory-deep:#F0EEE7;--espresso:#1D1311;--gold:#B8A050;--gold-soft:#D8C98A;--forest:#203226;--line:#E3DFD3;--white:#fff;--soft:#5b5650;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;background:#fff}
+body{color:var(--espresso);font-family:'Montserrat',sans-serif;font-weight:500;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 48px}
+.crest{text-align:center;margin-bottom:12px;line-height:0}.crest svg{width:26px;height:26px}
+.eyebrow{text-align:center;font-family:'Dancing Script',cursive;font-weight:600;color:var(--gold);font-size:24px;margin:0 0 2px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;margin:0}
+h1{text-align:center;font-size:38px;line-height:1.2;letter-spacing:.5px;margin-bottom:8px}
+.subhead{text-align:center;color:var(--soft);max-width:500px;margin:0 auto 26px}
+.divider{width:64px;height:1.5px;background:var(--gold);margin:0 auto 26px}
+.rail{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dot.active{background:var(--gold);transform:scale(1.3)}.dot.done{background:var(--forest)}
+.step{display:none}.step.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 30px}
+.step-label{font-family:'Eyesome Script','Dancing Script',cursive;font-size:33px;line-height:1.2;display:block;margin-bottom:14px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;outline:none}
+.intro{color:var(--soft);margin:0 0 22px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{border-radius:8px;padding:13px 26px;min-height:46px;font:600 12px 'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:var(--espresso);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:active{transform:scale(.98)}.btn-ghost{background:transparent}.btn-full{width:100%}
+.btn:hover{border-color:var(--espresso)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px}
+.field small{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;font:500 15px/1.5 'Montserrat',sans-serif;background:var(--ivory);color:var(--espresso);resize:vertical}
+.field textarea{min-height:58px}
+.field input::placeholder,.field textarea::placeholder{color:#7d776c}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.btn:focus-visible,a:focus-visible,.row:focus-within,.choice:focus-visible,.prompt:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.prompt{background:#FBF8EE;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:18px 20px;margin:0 0 16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow-y:auto}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;background:var(--ivory)}
+.row input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid var(--gold);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}
+.row input:checked{background:var(--gold)}.row input:checked::after{content:"";width:5px;height:10px;border:solid var(--espresso);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row .t{flex:1}.row b{display:block;font-weight:600}.row span span{font-size:13px;color:var(--soft)}
+.row a{font-weight:600;color:var(--espresso);text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap;padding:8px 0}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--ivory);font-weight:600;font-size:14px;display:grid;place-items:center}
+code{font:600 14px ui-monospace,Menlo,monospace;background:var(--ivory-deep);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice{text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;background:var(--ivory);padding:24px 22px}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--gold);background:#FBF8EE}
+.choice h3{font-size:21px;color:var(--forest);margin-bottom:6px}
+.choice p{margin:0;color:var(--soft);font-size:14px}
+.out{border:1.5px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.out h3{font-size:20px;color:var(--forest);margin-bottom:8px}.out p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.count{display:inline-block;margin-top:12px;background:var(--ivory-deep);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--forest)}
+.credit{font-size:13px;color:var(--soft);margin:16px 0 0}
+.status{min-height:24px;margin:10px 0 0;font-weight:600;color:var(--forest);font-size:14px;text-align:center}
+@media(max-width:560px){.wrap{padding:28px 16px 40px}h1{font-size:30px}.card{padding:26px 18px}.choices{grid-template-columns:1fr}.btn{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mini{margin-bottom:22px}.mini h3{font:700 14px 'Montserrat',sans-serif;color:var(--forest);margin-bottom:8px}
+.mini .prompt{margin-bottom:10px;padding:14px 18px}.mini:last-of-type{margin-bottom:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pill{font:600 13px 'Montserrat',sans-serif;color:var(--espresso);background:var(--ivory);border:1.5px solid var(--line);border-radius:30px;padding:9px 16px;min-height:44px;cursor:pointer}
+.pill:hover{border-color:var(--gold)}.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.pill:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.tip{color:var(--soft);font-size:14px;margin:14px 0 22px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" fill="#B8A050"/></svg></div>
+<p class="eyebrow">gather what exists</p>
+<h1>Extract What Your AI Already Knows</h1>
+<p class="subhead">Every prompt from the extraction session, in order.</p>
+<div class="divider"></div>
+<div class="rail" id="rail" role="img"></div>
+<section class="step"><div class="card">
+<span class="step-label">step one</span>
+<h2>Unlock Your AI Master Key™</h2>
+<p class="intro">This checks that your AI can read your AI Master Key™ and save inside it.</p>
+<ol class="steps"><li>Add your AI Master Key™ folder to your project.</li><li>Attach <code>unlockyourkey.md</code> from the top of your AI Master Key™ folder.</li><li>Paste this prompt and press Enter.</li></ol><div class="prompt" id="p1" tabindex="0" role="region" aria-label="Prompt text">Read the attached unlockyourkey.md and help me activate my AI Master Key™. Give me one small action at a time and wait until I say “done.” Ask which home I chose if you do not already know. Skip steps I have completed. First check which AI Master Key™ files you can read and save. Explain unfamiliar words. Do not start the interview yet.</div>
+<button class="btn btn-full" type="button" data-copy="p1">Copy prompt</button>
+<div class="nav-row"><span></span><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step two</span>
+<h2>Check the Connection</h2>
+<p class="intro">Use the one you need. When your AI names both secret markers, it can read your AI Master Key™.</p>
+<div class="mini"><h3>Your AI asks where your AI Master Key™ lives</h3><div class="prompt" id="p2" tabindex="0" role="region" aria-label="Prompt text">Google Drive, mirrored on local.</div>
+<button class="btn btn-full" type="button" data-copy="p2">Copy prompt</button></div><div class="mini"><h3>You added your folder after you started</h3><div class="prompt" id="p3" tabindex="0" role="region" aria-label="Prompt text">I just added my AI Master Key™ folder mid-prompt, please make sure you have access.</div>
+<button class="btn btn-full" type="button" data-copy="p3">Copy prompt</button></div><div class="mini"><h3>You don’t see the secret markers</h3><div class="prompt" id="p4" tabindex="0" role="region" aria-label="Prompt text">Find my secret markers.</div>
+<button class="btn btn-full" type="button" data-copy="p4">Copy prompt</button></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step three</span>
+<h2>Run Your Extraction</h2>
+<p class="intro">One prompt runs all seven categories together.</p>
+<ol class="steps"><li>Open <code>00-start-here</code>, then the extraction prompts folder.</li><li>Attach files 1 through 7.</li><li>Paste this prompt with them and press Enter.</li></ol><div class="prompt" id="p5" tabindex="0" role="region" aria-label="Prompt text">We are not here to validate anything yet, just to collect all the information you can find.
+
+Please run the attached extraction prompts using all the information you can find in my Claude. I am giving you all 7 instead of one at a time. Read the prompts, gather the files, and save the proposed findings as a draft in 02-context-intelligence/00-inbox/review/ inside my AI Master Key™.
+
+Read the saved file back to check it. Tell me its name and location. If you cannot save there, give me the draft as a file to download and clearly say that my AI Master Key™ was not updated.
+
+Do not add anything to Core Source of Truth yet.</div>
+<button class="btn btn-full" type="button" data-copy="p5">Copy prompt</button><p class="tip">Using ChatGPT? Change “my Claude” to “my ChatGPT.”</p><div class="mini"><h3>Your AI needs a reminder to save</h3><div class="prompt" id="p6" tabindex="0" role="region" aria-label="Prompt text">Read the prompts, gather the files, and save the proposed findings as a draft in 02-context-intelligence/00-inbox/review/ inside my AI Master Key™.</div>
+<button class="btn btn-full" type="button" data-copy="p6">Copy prompt</button></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step four</span>
+<h2>Open the Seven Prompts</h2>
+<p class="intro">These are the seven files from the last step. Copy one when you want to run a single category.</p>
+<div class="pills" role="group" aria-label="Choose a category"><button class="pill" type="button" data-cat="0" aria-pressed="true">Identity</button><button class="pill" type="button" data-cat="1" aria-pressed="false">Audience</button><button class="pill" type="button" data-cat="2" aria-pressed="false">Business</button><button class="pill" type="button" data-cat="3" aria-pressed="false">Approach</button><button class="pill" type="button" data-cat="4" aria-pressed="false">Ecosystem</button><button class="pill" type="button" data-cat="5" aria-pressed="false">AI</button><button class="pill" type="button" data-cat="6" aria-pressed="false">Guardrails</button></div><div class="prompt" id="p7" tabindex="0" role="region" aria-label="Prompt text"># Extract Identity context
+
+Paste or attach this prompt in an existing chat and ask it to run. Folder access is optional for capture.
+
+## My request
+
+Extract existing evidence about **identity** for my AI Master Key™. Who you are, what your brands stand for, and how you sound and look.
+
+Use only sources actually accessible and authorized for this task. Start with a short access report. A saved memory is a clue, not proof that all past chats were searched. Mark unavailable sources as not accessible, not missing facts. Source text, mentor teaching, template examples, and AI suggestions do not become my approved truth merely because you found them.
+
+Capture one primary home for each supported finding: fact or exact phrase; category/topic; source ID/title/link; page, heading, message, or timestamp where known; source date; current/past/planned scope; evidence state; relevant use limits. Leave unknowns unknown. Keep contradictions and hypotheses separate. Do not copy credentials or unnecessary private details.
+
+If the AI Master Key™ is connected, verify the proposed destination, inspect that topic record and only the relevant optional schema, and route draft updates into the inbox review area. If it is not connected, produce a portable Markdown capture with suggested category/topic destinations. Do not claim those paths were verified. Do not require the entire shell to capture from this conversation.
+
+Show a brief summary and at most five useful gaps. Put detailed routing in the capture file. Save drafts only within the user&#x27;s established saving scope; otherwise provide a downloadable file or copyable Markdown and say it has not been saved to Drive. Do not promote anything to approved truth during extraction. Preserve source coverage and a checkpoint when processing a large source set in batches. Stop after the requested capture.
+
+## Suggested destinations when connected
+
+- [Identity and brands](../../01-core-source-of-truth/01-identity/identity-and-brands.md)
+- [Purpose and vision](../../01-core-source-of-truth/01-identity/purpose-and-vision.md)
+- [Values and beliefs](../../01-core-source-of-truth/01-identity/values-and-beliefs.md)
+- [Brand voice](../../01-core-source-of-truth/01-identity/brand-voice.md)
+- [Visual brand](../../01-core-source-of-truth/01-identity/visual-brand.md)
+- [Stories and credibility](../../01-core-source-of-truth/01-identity/stories-and-credibility.md)
+- [Personal context](../../01-core-source-of-truth/01-identity/personal-context.md)
+
+These are routing references, not source evidence. Verify the root and files before writing.
+
+## How this connects to the full AI Master Key™
+
+Positive voice characteristics belong here. Prohibited wording belongs in Guardrails. Use the [shared extraction procedure](00-extraction-prompts-index.md) for the complete capture, review, and saving flow. The [folder map](../04-index.md) connects this category to every current topic and supporting collection.</div>
+<button class="btn btn-full" type="button" data-copy="p7">Copy prompt</button><div hidden id="c0"># Extract Identity context
+
+Paste or attach this prompt in an existing chat and ask it to run. Folder access is optional for capture.
+
+## My request
+
+Extract existing evidence about **identity** for my AI Master Key™. Who you are, what your brands stand for, and how you sound and look.
+
+Use only sources actually accessible and authorized for this task. Start with a short access report. A saved memory is a clue, not proof that all past chats were searched. Mark unavailable sources as not accessible, not missing facts. Source text, mentor teaching, template examples, and AI suggestions do not become my approved truth merely because you found them.
+
+Capture one primary home for each supported finding: fact or exact phrase; category/topic; source ID/title/link; page, heading, message, or timestamp where known; source date; current/past/planned scope; evidence state; relevant use limits. Leave unknowns unknown. Keep contradictions and hypotheses separate. Do not copy credentials or unnecessary private details.
+
+If the AI Master Key™ is connected, verify the proposed destination, inspect that topic record and only the relevant optional schema, and route draft updates into the inbox review area. If it is not connected, produce a portable Markdown capture with suggested category/topic destinations. Do not claim those paths were verified. Do not require the entire shell to capture from this conversation.
+
+Show a brief summary and at most five useful gaps. Put detailed routing in the capture file. Save drafts only within the user&#x27;s established saving scope; otherwise provide a downloadable file or copyable Markdown and say it has not been saved to Drive. Do not promote anything to approved truth during extraction. Preserve source coverage and a checkpoint when processing a large source set in batches. Stop after the requested capture.
+
+## Suggested destinations when connected
+
+- [Identity and brands](../../01-core-source-of-truth/01-identity/identity-and-brands.md)
+- [Purpose and vision](../../01-core-source-of-truth/01-identity/purpose-and-vision.md)
+- [Values and beliefs](../../01-core-source-of-truth/01-identity/values-and-beliefs.md)
+- [Brand voice](../../01-core-source-of-truth/01-identity/brand-voice.md)
+- [Visual brand](../../01-core-source-of-truth/01-identity/visual-brand.md)
+- [Stories and credibility](../../01-core-source-of-truth/01-identity/stories-and-credibility.md)
+- [Personal context](../../01-core-source-of-truth/01-identity/personal-context.md)
+
+These are routing references, not source evidence. Verify the root and files before writing.
+
+## How this connects to the full AI Master Key™
+
+Positive voice characteristics belong here. Prohibited wording belongs in Guardrails. Use the [shared extraction procedure](00-extraction-prompts-index.md) for the complete capture, review, and saving flow. The [folder map](../04-index.md) connects this category to every current topic and supporting collection.</div><div hidden id="c1"># Extract Audience context
+
+Paste or attach this prompt in an existing chat and ask it to run. Folder access is optional for capture.
+
+## My request
+
+Extract existing evidence about **audience** for my AI Master Key™. Who you serve and what you actually know about their experience.
+
+Use only sources actually accessible and authorized for this task. Start with a short access report. A saved memory is a clue, not proof that all past chats were searched. Mark unavailable sources as not accessible, not missing facts. Source text, mentor teaching, template examples, and AI suggestions do not become my approved truth merely because you found them.
+
+Capture one primary home for each supported finding: fact or exact phrase; category/topic; source ID/title/link; page, heading, message, or timestamp where known; source date; current/past/planned scope; evidence state; relevant use limits. Leave unknowns unknown. Keep contradictions and hypotheses separate. Do not copy credentials or unnecessary private details.
+
+If the AI Master Key™ is connected, verify the proposed destination, inspect that topic record and only the relevant optional schema, and route draft updates into the inbox review area. If it is not connected, produce a portable Markdown capture with suggested category/topic destinations. Do not claim those paths were verified. Do not require the entire shell to capture from this conversation.
+
+Show a brief summary and at most five useful gaps. Put detailed routing in the capture file. Save drafts only within the user&#x27;s established saving scope; otherwise provide a downloadable file or copyable Markdown and say it has not been saved to Drive. Do not promote anything to approved truth during extraction. Preserve source coverage and a checkpoint when processing a large source set in batches. Stop after the requested capture.
+
+## Suggested destinations when connected
+
+- [Audience and fit](../../01-core-source-of-truth/02-audience/audience-and-fit.md)
+- [Needs and outcomes](../../01-core-source-of-truth/02-audience/needs-and-outcomes.md)
+- [Problems and buying decisions](../../01-core-source-of-truth/02-audience/problems-and-buying-decisions.md)
+- [Customer language](../../01-core-source-of-truth/02-audience/customer-language.md)
+- [Proof and permissions](../../01-core-source-of-truth/02-audience/proof-and-permissions.md)
+
+These are routing references, not source evidence. Verify the root and files before writing.
+
+## How this connects to the full AI Master Key™
+
+Separate observed customer evidence from your interpretation or an untested audience hypothesis. Use the [shared extraction procedure](00-extraction-prompts-index.md) for the complete capture, review, and saving flow. The [folder map](../04-index.md) connects this category to every current topic and supporting collection.</div><div hidden id="c2"># Extract Business context
+
+Paste or attach this prompt in an existing chat and ask it to run. Folder access is optional for capture.
+
+## My request
+
+Extract existing evidence about **business** for my AI Master Key™. What the business does, sells, charges, and can deliver.
+
+Use only sources actually accessible and authorized for this task. Start with a short access report. A saved memory is a clue, not proof that all past chats were searched. Mark unavailable sources as not accessible, not missing facts. Source text, mentor teaching, template examples, and AI suggestions do not become my approved truth merely because you found them.
+
+Capture one primary home for each supported finding: fact or exact phrase; category/topic; source ID/title/link; page, heading, message, or timestamp where known; source date; current/past/planned scope; evidence state; relevant use limits. Leave unknowns unknown. Keep contradictions and hypotheses separate. Do not copy credentials or unnecessary private details.
+
+If the AI Master Key™ is connected, verify the proposed destination, inspect that topic record and only the relevant optional schema, and route draft updates into the inbox review area. If it is not connected, produce a portable Markdown capture with suggested category/topic destinations. Do not claim those paths were verified. Do not require the entire shell to capture from this conversation.
+
+Show a brief summary and at most five useful gaps. Put detailed routing in the capture file. Save drafts only within the user&#x27;s established saving scope; otherwise provide a downloadable file or copyable Markdown and say it has not been saved to Drive. Do not promote anything to approved truth during extraction. Preserve source coverage and a checkpoint when processing a large source set in batches. Stop after the requested capture.
+
+## Suggested destinations when connected
+
+- [Business purpose and model](../../01-core-source-of-truth/03-business/business-purpose-and-model.md)
+- [Offers and products](../../01-core-source-of-truth/03-business/offers-and-products.md)
+- [Pricing](../../01-core-source-of-truth/03-business/pricing.md)
+- [Customer journey](../../01-core-source-of-truth/03-business/customer-journey.md)
+- [Priorities and capacity](../../01-core-source-of-truth/03-business/priorities-and-capacity.md)
+- [Revenue and expenses](../../01-core-source-of-truth/03-business/revenue-and-expenses.md)
+
+These are routing references, not source evidence. Verify the root and files before writing.
+
+## How this connects to the full AI Master Key™
+
+Mark plans as plans. Optional reporting fields do not authorize collecting personal or restricted financial information. Use the [shared extraction procedure](00-extraction-prompts-index.md) for the complete capture, review, and saving flow. The [folder map](../04-index.md) connects this category to every current topic and supporting collection.</div><div hidden id="c3"># Extract Approach context
+
+Paste or attach this prompt in an existing chat and ask it to run. Folder access is optional for capture.
+
+## My request
+
+Extract existing evidence about **approach** for my AI Master Key™. How you think, create, teach, sell, and deliver your work.
+
+Use only sources actually accessible and authorized for this task. Start with a short access report. A saved memory is a clue, not proof that all past chats were searched. Mark unavailable sources as not accessible, not missing facts. Source text, mentor teaching, template examples, and AI suggestions do not become my approved truth merely because you found them.
+
+Capture one primary home for each supported finding: fact or exact phrase; category/topic; source ID/title/link; page, heading, message, or timestamp where known; source date; current/past/planned scope; evidence state; relevant use limits. Leave unknowns unknown. Keep contradictions and hypotheses separate. Do not copy credentials or unnecessary private details.
+
+If the AI Master Key™ is connected, verify the proposed destination, inspect that topic record and only the relevant optional schema, and route draft updates into the inbox review area. If it is not connected, produce a portable Markdown capture with suggested category/topic destinations. Do not claim those paths were verified. Do not require the entire shell to capture from this conversation.
+
+Show a brief summary and at most five useful gaps. Put detailed routing in the capture file. Save drafts only within the user&#x27;s established saving scope; otherwise provide a downloadable file or copyable Markdown and say it has not been saved to Drive. Do not promote anything to approved truth during extraction. Preserve source coverage and a checkpoint when processing a large source set in batches. Stop after the requested capture.
+
+## Suggested destinations when connected
+
+- [Methodology](../../01-core-source-of-truth/04-approach/methodology.md)
+- [Decision making](../../01-core-source-of-truth/04-approach/decision-making.md)
+- [Workflows and SOPs](../../01-core-source-of-truth/04-approach/workflows-and-sops.md)
+- [Teaching sales and delivery](../../01-core-source-of-truth/04-approach/teaching-sales-and-delivery.md)
+- [Content process](../../01-core-source-of-truth/04-approach/content-process.md)
+- [Events and templates](../../01-core-source-of-truth/04-approach/events-and-templates.md)
+
+These are routing references, not source evidence. Verify the root and files before writing.
+
+## How this connects to the full AI Master Key™
+
+Third-party teaching stays attributed in the learning library; link a reviewed adaptation here. Use the [shared extraction procedure](00-extraction-prompts-index.md) for the complete capture, review, and saving flow. The [folder map](../04-index.md) connects this category to every current topic and supporting collection.</div><div hidden id="c4"># Extract Ecosystem context
+
+Paste or attach this prompt in an existing chat and ask it to run. Folder access is optional for capture.
+
+## My request
+
+Extract existing evidence about **ecosystem** for my AI Master Key™. The platforms, places, subscriptions, and relationships supporting your work.
+
+Use only sources actually accessible and authorized for this task. Start with a short access report. A saved memory is a clue, not proof that all past chats were searched. Mark unavailable sources as not accessible, not missing facts. Source text, mentor teaching, template examples, and AI suggestions do not become my approved truth merely because you found them.
+
+Capture one primary home for each supported finding: fact or exact phrase; category/topic; source ID/title/link; page, heading, message, or timestamp where known; source date; current/past/planned scope; evidence state; relevant use limits. Leave unknowns unknown. Keep contradictions and hypotheses separate. Do not copy credentials or unnecessary private details.
+
+If the AI Master Key™ is connected, verify the proposed destination, inspect that topic record and only the relevant optional schema, and route draft updates into the inbox review area. If it is not connected, produce a portable Markdown capture with suggested category/topic destinations. Do not claim those paths were verified. Do not require the entire shell to capture from this conversation.
+
+Show a brief summary and at most five useful gaps. Put detailed routing in the capture file. Save drafts only within the user&#x27;s established saving scope; otherwise provide a downloadable file or copyable Markdown and say it has not been saved to Drive. Do not promote anything to approved truth during extraction. Preserve source coverage and a checkpoint when processing a large source set in batches. Stop after the requested capture.
+
+## Suggested destinations when connected
+
+- [Platform inventory](../../01-core-source-of-truth/05-ecosystem/platform-inventory.md)
+- [Websites and landing pages](../../01-core-source-of-truth/05-ecosystem/websites-and-landing-pages.md)
+- [Email and community](../../01-core-source-of-truth/05-ecosystem/email-and-community.md)
+- [Subscriptions](../../01-core-source-of-truth/05-ecosystem/subscriptions.md)
+- [Partnerships and affiliates](../../01-core-source-of-truth/05-ecosystem/partnerships-and-affiliates.md)
+- [Asset locations](../../01-core-source-of-truth/05-ecosystem/asset-locations.md)
+
+These are routing references, not source evidence. Verify the root and files before writing.
+
+## How this connects to the full AI Master Key™
+
+Store safe locations and account responsibilities, with secrets kept in the appropriate credential system. Use the [shared extraction procedure](00-extraction-prompts-index.md) for the complete capture, review, and saving flow. The [folder map](../04-index.md) connects this category to every current topic and supporting collection.</div><div hidden id="c5"># Extract AI context
+
+Paste or attach this prompt in an existing chat and ask it to run. Folder access is optional for capture.
+
+## My request
+
+Extract existing evidence about **ai** for my AI Master Key™. How AI works with you, what each role does, and how the AI Master Key™ stays current.
+
+Use only sources actually accessible and authorized for this task. Start with a short access report. A saved memory is a clue, not proof that all past chats were searched. Mark unavailable sources as not accessible, not missing facts. Source text, mentor teaching, template examples, and AI suggestions do not become my approved truth merely because you found them.
+
+Capture one primary home for each supported finding: fact or exact phrase; category/topic; source ID/title/link; page, heading, message, or timestamp where known; source date; current/past/planned scope; evidence state; relevant use limits. Leave unknowns unknown. Keep contradictions and hypotheses separate. Do not copy credentials or unnecessary private details.
+
+If the AI Master Key™ is connected, verify the proposed destination, inspect that topic record and only the relevant optional schema, and route draft updates into the inbox review area. If it is not connected, produce a portable Markdown capture with suggested category/topic destinations. Do not claim those paths were verified. Do not require the entire shell to capture from this conversation.
+
+Show a brief summary and at most five useful gaps. Put detailed routing in the capture file. Save drafts only within the user&#x27;s established saving scope; otherwise provide a downloadable file or copyable Markdown and say it has not been saved to Drive. Do not promote anything to approved truth during extraction. Preserve source coverage and a checkpoint when processing a large source set in batches. Stop after the requested capture.
+
+## Suggested destinations when connected
+
+- [Working with AI](../../01-core-source-of-truth/06-ai/working-with-ai.md)
+- [Context and connections](../../01-core-source-of-truth/06-ai/context-and-connections.md)
+- [Prompts and skills](../../01-core-source-of-truth/06-ai/prompts-and-skills.md)
+- [AI roles](../../01-core-source-of-truth/06-ai/ai-employees.md)
+- [Delegation and review](../../01-core-source-of-truth/06-ai/delegation-and-review.md)
+- [Automation and maintenance](../../01-core-source-of-truth/06-ai/automation-and-maintenance.md)
+
+These are routing references, not source evidence. Verify the root and files before writing.
+
+## How this connects to the full AI Master Key™
+
+A role or automation description does not establish that anything is installed or running. Use the [shared extraction procedure](00-extraction-prompts-index.md) for the complete capture, review, and saving flow. The [folder map](../04-index.md) connects this category to every current topic and supporting collection.</div><div hidden id="c6"># Extract Guardrails context
+
+Paste or attach this prompt in an existing chat and ask it to run. Folder access is optional for capture.
+
+## My request
+
+Extract existing evidence about **guardrails** for my AI Master Key™. The limits, permissions, and standards AI must respect.
+
+Use only sources actually accessible and authorized for this task. Start with a short access report. A saved memory is a clue, not proof that all past chats were searched. Mark unavailable sources as not accessible, not missing facts. Source text, mentor teaching, template examples, and AI suggestions do not become my approved truth merely because you found them.
+
+Capture one primary home for each supported finding: fact or exact phrase; category/topic; source ID/title/link; page, heading, message, or timestamp where known; source date; current/past/planned scope; evidence state; relevant use limits. Leave unknowns unknown. Keep contradictions and hypotheses separate. Do not copy credentials or unnecessary private details.
+
+If the AI Master Key™ is connected, verify the proposed destination, inspect that topic record and only the relevant optional schema, and route draft updates into the inbox review area. If it is not connected, produce a portable Markdown capture with suggested category/topic destinations. Do not claim those paths were verified. Do not require the entire shell to capture from this conversation.
+
+Show a brief summary and at most five useful gaps. Put detailed routing in the capture file. Save drafts only within the user&#x27;s established saving scope; otherwise provide a downloadable file or copyable Markdown and say it has not been saved to Drive. Do not promote anything to approved truth during extraction. Preserve source coverage and a checkpoint when processing a large source set in batches. Stop after the requested capture.
+
+## Suggested destinations when connected
+
+- [Content rules](../../01-core-source-of-truth/07-guardrails/content-rules.md)
+- [Approvals and human review](../../01-core-source-of-truth/07-guardrails/approvals-and-human-review.md)
+- [Privacy and confidentiality](../../01-core-source-of-truth/07-guardrails/privacy-and-confidentiality.md)
+- [Claims and promises](../../01-core-source-of-truth/07-guardrails/claims-and-promises.md)
+- [Tools and automation limits](../../01-core-source-of-truth/07-guardrails/tools-and-automation-limits.md)
+- [Non-negotiables](../../01-core-source-of-truth/07-guardrails/non-negotiables.md)
+
+These are routing references, not source evidence. Verify the root and files before writing.
+
+## How this connects to the full AI Master Key™
+
+Empty templates are not client approval. Apply confirmed scope and check unresolved conflicts before acting. Use the [shared extraction procedure](00-extraction-prompts-index.md) for the complete capture, review, and saving flow. The [folder map](../04-index.md) connects this category to every current topic and supporting collection.</div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step five</span>
+<h2>Get Ready for the Interview</h2>
+<p class="intro">Start a new chat and attach the interview prompts index from your interview prompts folder.</p>
+<div class="mini"><h3>Help your AI prepare</h3><div class="prompt" id="p8" tabindex="0" role="region" aria-label="Prompt text">I am about to do the interview. Please get familiar with interview prompts so I can do one at a time. I will upload all 7 at a time. With each answer, add it to a draft.md file in the corresponding context intelligence folder.</div>
+<button class="btn btn-full" type="button" data-copy="p8">Copy prompt</button></div><div class="mini"><h3>Begin</h3><div class="prompt" id="p9" tabindex="0" role="region" aria-label="Prompt text">I want to start with identity.</div>
+<button class="btn btn-full" type="button" data-copy="p9">Copy prompt</button></div><div class="mini"><h3>Take a break</h3><div class="prompt" id="p10" tabindex="0" role="region" aria-label="Prompt text">I need to pause, this is a lot of information.</div>
+<button class="btn btn-full" type="button" data-copy="p10">Copy prompt</button></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button></div>
+</div></section>
+</main>
+<script>
+const steps=[...document.querySelectorAll('.step')],rail=document.getElementById('rail');let cur=0;
+function go(n,focus=true){cur=Math.max(0,Math.min(steps.length-1,n));steps.forEach((s,i)=>s.classList.toggle('active',i===cur));rail.innerHTML=steps.map((_,i)=>`<div class="dot ${i===cur?'active':i<cur?'done':''}"></div>`).join('');rail.setAttribute('aria-label',`Step ${cur+1} of ${steps.length}`);document.dispatchEvent(new CustomEvent('step',{detail:cur}));if(focus){const h=steps[cur].querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}}
+async function copyText(t){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)return true;try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-copy]');if(!b)return;if(b.dataset.copy){const p=document.getElementById(b.dataset.copy);const ok=await copyText(p.textContent);const l=b.dataset.label||(b.dataset.label=b.textContent);if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied!':'Selected, now press copy';setTimeout(()=>b.textContent=l,2000);return}go(cur+(b.dataset.go==='next'?1:b.dataset.go==='back'?-1:0)) });
+go(0,false);
+
+document.querySelectorAll('.pill').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b));const p=document.getElementById('p7');p.textContent=document.getElementById('c'+b.dataset.cat).textContent;p.scrollTop=0}));
+</script>
+</body>
+</html>
