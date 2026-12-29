@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connect Your Personality to AI | AI Master Key™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F6F2;--ivory-deep:#F0EEE7;--espresso:#1D1311;--gold:#B8A050;--gold-soft:#D8C98A;--forest:#203226;--line:#E3DFD3;--white:#fff;--soft:#5b5650;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;background:#fff}
+body{color:var(--espresso);font-family:'Montserrat',sans-serif;font-weight:500;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 48px}
+.crest{text-align:center;margin-bottom:12px;line-height:0}.crest svg{width:26px;height:26px}
+.eyebrow{text-align:center;font-family:'Dancing Script',cursive;font-weight:600;color:var(--gold);font-size:24px;margin:0 0 2px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;margin:0}
+h1{text-align:center;font-size:38px;line-height:1.2;letter-spacing:.5px;margin-bottom:8px}
+.subhead{text-align:center;color:var(--soft);max-width:500px;margin:0 auto 26px}
+.divider{width:64px;height:1.5px;background:var(--gold);margin:0 auto 26px}
+.rail{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dot.active{background:var(--gold);transform:scale(1.3)}.dot.done{background:var(--forest)}
+.step{display:none}.step.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 30px}
+.step-label{font-family:'Eyesome Script','Dancing Script',cursive;font-size:33px;line-height:1.2;display:block;margin-bottom:14px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;outline:none}
+.intro{color:var(--soft);margin:0 0 22px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{border-radius:8px;padding:13px 26px;min-height:46px;font:600 12px 'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:var(--espresso);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:active{transform:scale(.98)}.btn-ghost{background:transparent}.btn-full{width:100%}
+.btn:hover{border-color:var(--espresso)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px}
+.field small{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;font:500 15px/1.5 'Montserrat',sans-serif;background:var(--ivory);color:var(--espresso);resize:vertical}
+.field textarea{min-height:58px}
+.field input::placeholder,.field textarea::placeholder{color:#7d776c}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.btn:focus-visible,a:focus-visible,.row:focus-within,.choice:focus-visible,.prompt:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.prompt{background:#FBF8EE;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:18px 20px;margin:0 0 16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow-y:auto}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;background:var(--ivory)}
+.row input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid var(--gold);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}
+.row input:checked{background:var(--gold)}.row input:checked::after{content:"";width:5px;height:10px;border:solid var(--espresso);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row .t{flex:1}.row b{display:block;font-weight:600}.row span span{font-size:13px;color:var(--soft)}
+.row a{font-weight:600;color:var(--espresso);text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap;padding:8px 0}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--ivory);font-weight:600;font-size:14px;display:grid;place-items:center}
+code{font:600 14px ui-monospace,Menlo,monospace;background:var(--ivory-deep);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice{text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;background:var(--ivory);padding:24px 22px}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--gold);background:#FBF8EE}
+.choice h3{font-size:21px;color:var(--forest);margin-bottom:6px}
+.choice p{margin:0;color:var(--soft);font-size:14px}
+.out{border:1.5px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.out h3{font-size:20px;color:var(--forest);margin-bottom:8px}.out p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.count{display:inline-block;margin-top:12px;background:var(--ivory-deep);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--forest)}
+.credit{font-size:13px;color:var(--soft);margin:16px 0 0}
+.status{min-height:24px;margin:10px 0 0;font-weight:600;color:var(--forest);font-size:14px;text-align:center}
+@media(max-width:560px){.wrap{padding:28px 16px 40px}h1{font-size:30px}.card{padding:26px 18px}.choices{grid-template-columns:1fr}.btn{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" fill="#B8A050"/></svg></div>
+<p class="eyebrow">know yourself</p>
+<h1>Connect Your Personality to AI</h1>
+<p class="subhead">Help your AI understand who you are and how you make decisions, so its support feels more like you.</p>
+<div class="divider"></div>
+<div class="rail" id="rail" role="img"></div>
+<section class="step"><div class="card">
+<span class="step-label">step one</span>
+<h2>Take Your Tests</h2>
+<p class="intro">Here are Anri’s favorites. Pick the ones you are curious about and tick them off as you go.</p>
+<ul class="list"><li class="row"><input type="checkbox" aria-label="DISC Personality Test done"><span class="t"><b>DISC Personality Test</b><span>Paid assessment</span></span><a href="https://www.discprofile.com/what-is-disc" target="_blank" rel="noopener">Take it<span class="vh"> </span></a></li><li class="row"><input type="checkbox" aria-label="Myers-Briggs Indicator (MBTI) done"><span class="t"><b>Myers-Briggs Indicator (MBTI)</b><span>16 types</span></span><a href="https://mindprofile.co/16-personalities/" target="_blank" rel="noopener">Take it<span class="vh"> </span></a></li><li class="row"><input type="checkbox" aria-label="The Big 5 Personality Quiz done"><span class="t"><b>The Big 5 Personality Quiz</b><span>From Vanessa Van Edwards</span></span><a href="https://quiz.scienceofpeople.com/personality" target="_blank" rel="noopener">Take it<span class="vh"> </span></a></li><li class="row"><input type="checkbox" aria-label="Ambivert Quiz done"><span class="t"><b>Ambivert Quiz</b><span>From Vanessa Van Edwards</span></span><a href="https://quiz.scienceofpeople.com/ambivert" target="_blank" rel="noopener">Take it<span class="vh"> </span></a></li><li class="row"><input type="checkbox" aria-label="16 Personalities Test done"><span class="t"><b>16 Personalities Test</b><span>Free test</span></span><a href="https://www.16personalities.com/free-personality-test" target="_blank" rel="noopener">Take it<span class="vh"> </span></a></li><li class="row"><input type="checkbox" aria-label="ADHD Test done"><span class="t"><b>ADHD Test</b><span>For self-reflection only, and full results need a subscription</span></span><a href="https://mindprofile.co/adhd" target="_blank" rel="noopener">Take it<span class="vh"> </span></a></li><li class="row"><input type="checkbox" aria-label="Human Design done"><span class="t"><b>Human Design</b><span>Free chart</span></span><a href="https://jovianarchive.com/pages/get-your-human-design-chart" target="_blank" rel="noopener">Take it<span class="vh"> </span></a></li><li class="row"><input type="checkbox" aria-label="Science of People Quizzes done"><span class="t"><b>Science of People Quizzes</b><span>All of Vanessa Van Edwards&#39; quizzes</span></span><a href="https://www.scienceofpeople.com/quiz/" target="_blank" rel="noopener">Take it<span class="vh"> </span></a></li></ul>
+<div class="nav-row"><span></span><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step two</span>
+<h2>Save Your Results</h2>
+<p class="intro">Give every result one home, so your AI knows where to look.</p>
+<ol class="steps"><li>Open your AI Master Key™ and go to <code>02-context-intelligence</code>, then <code>01-identity</code>.</li><li>Create a folder called <code>founder--personality-tests</code>.</li><li>Add all of your test results to it.</li></ol>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step three</span>
+<h2>Add Your Agent</h2>
+<p class="intro">The Personality Agent reads your results next to your AI Master Key™.</p>
+<ol class="steps"><li>Download <b>Personality_Agent.zip</b> from the community post, then unzip it.</li><li>Create a new project in Claude or ChatGPT and name it Personality Agent.</li><li>Add the agent’s folder and your <code>founder--personality-tests</code> folder to that project.</li></ol><div class="choices"><a class="btn" href="https://www.growthmasterkey.club/posts/111554868" target="_blank" rel="noopener">Get the agent</a><a class="btn btn-ghost" href="https://lumen8ed.github.io/aimk-club/club-resources/agent-setup-guide-v01/" target="_blank" rel="noopener">See the setup guide</a></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step four</span>
+<h2>Wake It Up</h2>
+<p class="intro">Paste this activation prompt into the first chat of your new project.</p>
+<div class="prompt" id="p1" tabindex="0" role="region" aria-label="Prompt text">Hello. Please activate the Personality Agent.
+
+1. Read my AI Master Key™ files: my non-negotiables, how I want my AI to treat me, my content and tone rules, my values, and my reactions.
+2. Read every file in my personality tests folder.
+3. Tell me which tests you found and which ones are missing. Do not guess.
+4. Then show me what you understand about me, in short plain sentences:
+   - How I lead
+   - How I decide
+   - How I take action
+   - What makes me stall
+   - What steadies me
+5. Tell me where my results agree and where they disagree, and ask me which one feels more true.
+6. Tell me three specific things you will do differently when you talk with me, based on my results and my rules.
+7. Give each box a confidence level (low, medium, or high) and ask me to correct anything that is off.
+
+Keep it short and calm. Do not diagnose or label me. Do not save anything until I say yes.</div>
+<button class="btn btn-full" type="button" data-copy="p1">Copy prompt</button>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step five</span>
+<h2>Test It</h2>
+<p class="intro">Send your agent this line and see how it supports you.</p>
+<div class="prompt" id="p2" tabindex="0" role="region" aria-label="Prompt text">I&#x27;m overwhelmed and about to give up on this.</div>
+<button class="btn btn-full" type="button" data-copy="p2">Copy test line</button>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button></div>
+</div></section>
+</main>
+<script>
+const steps=[...document.querySelectorAll('.step')],rail=document.getElementById('rail');let cur=0;
+function go(n,focus=true){cur=Math.max(0,Math.min(steps.length-1,n));steps.forEach((s,i)=>s.classList.toggle('active',i===cur));rail.innerHTML=steps.map((_,i)=>`<div class="dot ${i===cur?'active':i<cur?'done':''}"></div>`).join('');rail.setAttribute('aria-label',`Step ${cur+1} of ${steps.length}`);document.dispatchEvent(new CustomEvent('step',{detail:cur}));if(focus){const h=steps[cur].querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}}
+async function copyText(t){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)return true;try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-copy]');if(!b)return;if(b.dataset.copy){const p=document.getElementById(b.dataset.copy);const ok=await copyText(p.textContent);const l=b.dataset.label||(b.dataset.label=b.textContent);if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied!':'Selected, now press copy';setTimeout(()=>b.textContent=l,2000);return}go(cur+(b.dataset.go==='next'?1:b.dataset.go==='back'?-1:0)) });
+go(0,false);
+
+</script>
+</body>
+</html>
