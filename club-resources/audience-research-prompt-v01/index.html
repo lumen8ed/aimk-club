@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Research Your Ideal Client | AI Master Key™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F6F2;--ivory-deep:#F0EEE7;--espresso:#1D1311;--gold:#B8A050;--gold-soft:#D8C98A;--forest:#203226;--line:#E3DFD3;--white:#fff;--soft:#5b5650;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;background:#fff}
+body{color:var(--espresso);font-family:'Montserrat',sans-serif;font-weight:500;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 48px}
+.crest{text-align:center;margin-bottom:12px;line-height:0}.crest svg{width:26px;height:26px}
+.eyebrow{text-align:center;font-family:'Dancing Script',cursive;font-weight:600;color:var(--gold);font-size:24px;margin:0 0 2px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;margin:0}
+h1{text-align:center;font-size:38px;line-height:1.2;letter-spacing:.5px;margin-bottom:8px}
+.subhead{text-align:center;color:var(--soft);max-width:500px;margin:0 auto 26px}
+.divider{width:64px;height:1.5px;background:var(--gold);margin:0 auto 26px}
+.rail{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dot.active{background:var(--gold);transform:scale(1.3)}.dot.done{background:var(--forest)}
+.step{display:none}.step.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 30px}
+.step-label{font-family:'Eyesome Script','Dancing Script',cursive;font-weight:600;font-size:33px;line-height:1.2;display:block;margin-bottom:2px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;outline:none}
+.intro{color:var(--soft);margin:0 0 22px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{border-radius:8px;padding:13px 26px;min-height:46px;font:600 12px 'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:var(--espresso);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:active{transform:scale(.98)}.btn-ghost{background:transparent}.btn-full{width:100%}
+.btn:hover{border-color:var(--espresso)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px}
+.field small{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;font:500 15px/1.5 'Montserrat',sans-serif;background:var(--ivory);color:var(--espresso);resize:vertical}
+.field textarea{min-height:58px}
+.field input::placeholder,.field textarea::placeholder{color:#7d776c}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.btn:focus-visible,a:focus-visible,.row:focus-within,.choice:focus-visible,.prompt:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.prompt{background:#FBF8EE;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:18px 20px;margin:0 0 16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow-y:auto}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;background:var(--ivory)}
+.row input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid var(--gold);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}
+.row input:checked{background:var(--gold)}.row input:checked::after{content:"";width:5px;height:10px;border:solid var(--espresso);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row .t{flex:1}.row b{display:block;font-weight:600}.row span span{font-size:13px;color:var(--soft)}
+.row a{font-weight:600;color:var(--espresso);text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap;padding:8px 0}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--ivory);font-weight:600;font-size:14px;display:grid;place-items:center}
+code{font:600 14px ui-monospace,Menlo,monospace;background:var(--ivory-deep);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice{text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;background:var(--ivory);padding:24px 22px}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--gold);background:#FBF8EE}
+.choice h3{font-size:21px;color:var(--forest);margin-bottom:6px}
+.choice p{margin:0;color:var(--soft);font-size:14px}
+.out{border:1.5px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.out h3{font-size:20px;color:var(--forest);margin-bottom:8px}.out p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.count{display:inline-block;margin-top:12px;background:var(--ivory-deep);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--forest)}
+.credit{font-size:13px;color:var(--soft);margin:16px 0 0}
+.status{min-height:24px;margin:10px 0 0;font-weight:600;color:var(--forest);font-size:14px;text-align:center}
+@media(max-width:560px){.wrap{padding:28px 16px 40px}h1{font-size:30px}.card{padding:26px 18px}.choices{grid-template-columns:1fr}.btn{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" fill="#B8A050"/></svg></div>
+<p class="eyebrow">know your people</p>
+<h1>Research Your Ideal Client</h1>
+<p class="subhead">Answer a few questions and get a research prompt that finds the real words your audience uses.</p>
+<div class="divider"></div>
+<div class="rail" id="rail" role="img"></div>
+<section class="step"><div class="card">
+<span class="step-label">step one</span>
+<h2>Tell It About You</h2>
+<p class="intro">Short answers are welcome, and you can leave anything blank.</p>
+<div class="field"><label for="a1">Your name</label><small>What should your AI call you?</small><input type="text" id="a1" placeholder="e.g. Maya Rivers" autocomplete="off"></div><div class="field"><label for="a2">Your business</label><small>Its name is enough.</small><input type="text" id="a2" placeholder="e.g. Rivers Studio" autocomplete="off"></div><div class="field"><label for="a3">Your role</label><small>Coach, consultant, designer, course creator, or your own words.</small><input type="text" id="a3" placeholder="e.g. Brand designer" autocomplete="off"></div><div class="field"><label for="a4">Your offer</label><small>What do people buy from you?</small><input type="text" id="a4" placeholder="e.g. A four-week brand refresh" autocomplete="off"></div><div class="field"><label for="a5">How your offer helps</label><small>What changes for them?</small><textarea id="a5" placeholder="e.g. They feel proud to share their website" autocomplete="off" rows="2"></textarea></div>
+<div class="nav-row"><span></span><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step two</span>
+<h2>Describe Her</h2>
+<p class="intro">Be more specific than feels comfortable.</p>
+<div class="field"><label for="b1">Who is she?</label><small>Her situation and her life or business stage.</small><textarea id="b1" placeholder="e.g. She left corporate two years ago and runs her business alone" autocomplete="off" rows="2"></textarea></div><div class="field"><label for="b2">What blocks her?</label><small>Use her words here.</small><textarea id="b2" placeholder="e.g. “I never know what to post”" autocomplete="off" rows="2"></textarea></div><div class="field"><label for="b3">What does she want?</label><small>The change she is looking for.</small><textarea id="b3" placeholder="e.g. A steady flow of clients who already trust her" autocomplete="off" rows="2"></textarea></div><div class="field"><label for="b4">Her name</label><small>Give her a first name to make her real.</small><input type="text" id="b4" placeholder="e.g. Danielle" autocomplete="off"></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step three</span>
+<h2>Add Your Voice</h2>
+<p class="intro">This keeps the content ideas true to you.</p>
+<div class="field"><label for="c1">Your point of view</label><small>The core belief or approach behind your work.</small><textarea id="c1" placeholder="e.g. Good design starts with knowing yourself" autocomplete="off" rows="2"></textarea></div><div class="field"><label for="c2">How should your content feel?</label><small>Three or four feeling words.</small><input type="text" id="c2" placeholder="e.g. Warm, clear, grounded" autocomplete="off"></div><div class="field"><label for="c3">What should it avoid?</label><small>Words, phrases, or tones you do not want.</small><input type="text" id="c3" placeholder="e.g. Hype and jargon" autocomplete="off"></div><div class="field"><label for="c4">Your main platforms</label><small>Where do you show up?</small><input type="text" id="c4" placeholder="e.g. LinkedIn, Instagram, email" autocomplete="off"></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Build my prompt</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step four</span>
+<h2>Copy Your Prompt</h2>
+<p class="intro">Paste it into an AI that can search the web, so it can read Reddit threads, comments, and forums for you.</p>
+<div hidden id="raw">ICP Content Research Prompt for Female Founders
+
+You are an expert market researcher, content strategist, buyer psychology analyst, and audience language researcher.
+
+I am a female founder who wants to create better content for my ideal client. I want you to help me research what my audience is searching, asking, struggling with, avoiding, hoping for, and needing to hear before they trust me enough to buy from me.
+
+This is not a general content idea request.
+
+I want you to research my ICP deeply so I can create content that feels specific, relevant, emotionally accurate, and useful.
+
+My Business Information
+
+My name is: [INSERT YOUR NAME]
+
+My business is: [INSERT BUSINESS NAME]
+
+My role is: [INSERT YOUR ROLE, FOR EXAMPLE: Coach, Consultant, Strategist, Designer, Service Provider, Course Creator, Community Founder]
+
+Describe my ideal client. Be more specific than feels comfortable.
+
+Who is she: [INSERT HER SITUATION AND LIFE OR BUSINESS STAGE]
+
+What blocks her: [INSERT WHAT BLOCKS HER, IN HER WORDS, NOT YOURS]
+
+What she wants: [INSERT THE CHANGE SHE IS LOOKING FOR]
+
+Her name: [INSERT A FIRST NAME TO MAKE HER REAL]
+
+My offer is: [INSERT YOUR OFFER]
+
+My offer helps them: [INSERT WHAT YOUR OFFER DOES]
+
+My philosophy or point of view is: [INSERT YOUR CORE BELIEF OR METHOD]
+
+My content tone should feel: [INSERT TONE, FOR EXAMPLE: warm, clear, grounded, strategic, direct, nurturing, expert, faith-led, data-informed]
+
+My content should avoid: [INSERT WORDS, PHRASES, OR TONES YOU DO NOT WANT]
+
+My main platforms are: [INSERT PLATFORMS, FOR EXAMPLE: LinkedIn, Instagram, YouTube, Email Newsletter, Podcast]
+
+What I Want You To Research
+
+Please research what my ICP is actively searching for, asking about, commenting on, and discussing online.
+
+Look at search behavior, common questions, comment sections, Reddit threads, Quora questions, YouTube comments, podcast topics, LinkedIn conversations, Instagram/TikTok content patterns, Google search questions, People Also Ask, and any other relevant public conversations.
+
+Do not only give me broad content buckets.
+
+I want you to identify the real language my ICP uses when they describe their problems, desires, objections, fears, goals, and decision-making process.
+
+Please Give Me The Following
+
+0. Ideal Client Portrait
+
+Using what you find in the research, write a one-page portrait of my ideal client.
+
+Give her a first name so she feels real, and make clear that she is a composite built from the research, not a real person.
+
+Include:
+
+Her situation and life or business stage
+What blocks her, in the words she uses herself
+The change she is looking for
+
+End the portrait with two lines I can reuse later on my one-page offer:
+
+My ideal client:
+Her biggest problem:
+
+1. ICP Search Behavior
+
+Tell me what my audience is searching for.
+
+Include:
+
+Search phrases
+Question-based searches
+Comparison searches
+“How do I” searches
+“What should I do when” searches
+Problem-aware searches
+Solution-aware searches
+Buying-intent searches
+
+Please organize these by awareness level.
+
+2. ICP Struggles
+
+Tell me what they are struggling with on the surface and what is really happening underneath.
+
+Use her words, not mine. Every phrase you present as her language must come from the research. Mark each one as exact words (with the source) or as a paraphrase, and do not invent quotes.
+
+Separate this into:
+
+What they say they struggle with
+What they are actually struggling with
+What they are embarrassed to admit
+What they are tired of carrying alone
+What they wish someone would explain simply
+What makes them feel stuck, uncertain, or unsupported
+
+3. ICP Desired Outcomes
+
+Tell me what they want more of.
+
+Include practical outcomes, emotional outcomes, identity outcomes, business outcomes, lifestyle outcomes, and relational/community outcomes.
+
+Also explain which outcomes are urgent, which are aspirational, and which outcomes would make them feel safer, more supported, and more confident.
+
+4. Trust-Building Content
+
+Tell me what they need to hear before they trust me.
+
+Include:
+
+What builds trust
+What makes them skeptical
+What makes them feel seen
+What makes them feel safe enough to take the next step
+What proof they need
+What stories they need to hear
+What beliefs I need to validate
+What beliefs I need to gently challenge
+
+5. Content Categories
+
+Based on your research, create content categories that make sense for my business and ICP.
+
+For each category, include:
+
+Category name
+What this category teaches or reveals
+Why my ICP cares about it
+What business outcome it supports
+What emotional outcome it supports
+Example post topics
+Example hooks
+Example CTA angles
+
+Please do not give me generic categories. Make them specific to my offer, my ICP, and my point of view.
+
+6. Content They Need To Hear
+
+Give me the exact ideas, sentences, and messages my ICP needs to hear from me.
+
+Include:
+
+Sentences that would make them feel seen
+Sentences that would make them trust me
+Sentences that would make them rethink their current approach
+Sentences that would make them curious about my offer
+Sentences that would help them feel safer taking action
+Sentences that connect their current struggle to my solution
+
+Make these sound human, grounded, and specific.
+
+7. Content Formulas
+
+Create reusable content formulas for me.
+
+For each formula, include:
+
+Formula name
+When to use it
+The structure
+A fill-in-the-blank version
+A completed example based on my business
+The best platform for this formula
+The CTA that fits naturally
+
+Please include formulas for:
+
+Educational content
+Emotional resonance content
+Authority-building content
+Objection-handling content
+Community-building content
+Offer-aware content
+Storytelling content
+Search-friendly content
+Conversion content
+
+8. Content Examples
+
+Give me specific content examples I can create.
+
+Please include:
+
+20 post ideas
+10 newsletter ideas
+10 short-form video ideas
+10 carousel ideas
+10 search-friendly blog or article ideas
+10 community conversation prompts
+10 lead magnet ideas
+
+For each idea, tell me the specific ICP need it connects to.
+
+9. Buying Psychology
+
+Tell me what would make this ICP move from consuming my content to joining my offer.
+
+Include:
+
+What they need to believe about themselves
+What they need to believe about me
+What they need to believe about the offer
+What objections need to be addressed
+What emotional safety they need
+What urgency is real and ethical
+What proof would help
+What kind of invitation would feel natural
+
+10. Final Recommendations
+
+At the end, give me:
+
+The strongest content themes to focus on first
+The content categories with the highest conversion potential
+The words and phrases I should use more often
+The words and phrases I should avoid
+The questions I should keep answering repeatedly
+The objections I should address often
+The content that would build trust fastest
+The content that would make my offer feel necessary
+The content that would make my audience feel deeply seen
+
+Please be specific, research-backed, and practical. Do not give me vague marketing advice. I want language, examples, formulas, and content direction I can actually use.</div><div class="prompt" id="p1" tabindex="0" role="region" aria-label="Prompt text"></div>
+<button class="btn btn-full" type="button" data-copy="p1">Copy prompt</button><p class="status" id="left" aria-live="polite"></p>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button></div>
+</div></section>
+</main>
+<script>
+const steps=[...document.querySelectorAll('.step')],rail=document.getElementById('rail');let cur=0;
+function go(n,focus=true){cur=Math.max(0,Math.min(steps.length-1,n));steps.forEach((s,i)=>s.classList.toggle('active',i===cur));rail.innerHTML=steps.map((_,i)=>`<div class="dot ${i===cur?'active':i<cur?'done':''}"></div>`).join('');rail.setAttribute('aria-label',`Step ${cur+1} of ${steps.length}`);document.dispatchEvent(new CustomEvent('step',{detail:cur}));if(focus){const h=steps[cur].querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}}
+async function copyText(t){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)return true;try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-copy]');if(!b)return;if(b.dataset.copy){const p=document.getElementById(b.dataset.copy);const ok=await copyText(p.textContent);const l=b.dataset.label||(b.dataset.label=b.textContent);if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied!':'Selected, now press copy';setTimeout(()=>b.textContent=l,2000);return}go(cur+(b.dataset.go==='next'?1:b.dataset.go==='back'?-1:0)) });
+go(0,false);
+
+const RAW=document.getElementById('raw').textContent,MAP=[["a1", "INSERT YOUR NAME"], ["a2", "INSERT BUSINESS NAME"], ["a3", "INSERT YOUR ROLE"], ["a4", "INSERT YOUR OFFER"], ["a5", "INSERT WHAT YOUR OFFER DOES"], ["b1", "INSERT HER SITUATION"], ["b2", "INSERT WHAT BLOCKS HER"], ["b3", "INSERT THE CHANGE"], ["b4", "INSERT A FIRST NAME"], ["c1", "INSERT YOUR CORE BELIEF"], ["c2", "INSERT TONE"], ["c3", "INSERT WORDS, PHRASES"], ["c4", "INSERT PLATFORMS"]],out=document.getElementById('p1');
+function build(){let t=RAW,left=0;MAP.forEach(([id,k])=>{const v=document.getElementById(id).value.trim();if(!v){left++;return}const s=t.indexOf('['+k),e=t.indexOf(']',s);t=t.slice(0,s)+v+t.slice(e+1)});out.textContent=t;document.getElementById('left').textContent=left?`${left} ${left===1?'answer is':'answers are'} still blank. You can fill in the [brackets] later in your chat.`:'All your answers are in!'}
+document.addEventListener('step',e=>{if(e.detail===3)build()});
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Write Your Business Bio | AI Master Key™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F6F2;--ivory-deep:#F0EEE7;--espresso:#1D1311;--gold:#B8A050;--gold-soft:#D8C98A;--forest:#203226;--line:#E3DFD3;--white:#fff;--soft:#5b5650;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;background:#fff}
+body{color:var(--espresso);font-family:'Montserrat',sans-serif;font-weight:500;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 48px}
+.crest{text-align:center;margin-bottom:12px;line-height:0}.crest svg{width:26px;height:26px}
+.eyebrow{text-align:center;font-family:'Dancing Script',cursive;font-weight:600;color:var(--gold);font-size:24px;margin:0 0 2px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;margin:0}
+h1{text-align:center;font-size:38px;line-height:1.2;letter-spacing:.5px;margin-bottom:8px}
+.subhead{text-align:center;color:var(--soft);max-width:500px;margin:0 auto 26px}
+.divider{width:64px;height:1.5px;background:var(--gold);margin:0 auto 26px}
+.rail{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dot.active{background:var(--gold);transform:scale(1.3)}.dot.done{background:var(--forest)}
+.step{display:none}.step.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 30px}
+.step-label{font-family:'Eyesome Script','Dancing Script',cursive;font-weight:600;font-size:33px;line-height:1.2;display:block;margin-bottom:2px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;outline:none}
+.intro{color:var(--soft);margin:0 0 22px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{border-radius:8px;padding:13px 26px;min-height:46px;font:600 12px 'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:var(--espresso);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:active{transform:scale(.98)}.btn-ghost{background:transparent}.btn-full{width:100%}
+.btn:hover{border-color:var(--espresso)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px}
+.field small{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;font:500 15px/1.5 'Montserrat',sans-serif;background:var(--ivory);color:var(--espresso);resize:vertical}
+.field textarea{min-height:58px}
+.field input::placeholder,.field textarea::placeholder{color:#7d776c}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.btn:focus-visible,a:focus-visible,.row:focus-within,.choice:focus-visible,.prompt:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.prompt{background:#FBF8EE;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:18px 20px;margin:0 0 16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow-y:auto}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;background:var(--ivory)}
+.row input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid var(--gold);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}
+.row input:checked{background:var(--gold)}.row input:checked::after{content:"";width:5px;height:10px;border:solid var(--espresso);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row .t{flex:1}.row b{display:block;font-weight:600}.row span span{font-size:13px;color:var(--soft)}
+.row a{font-weight:600;color:var(--espresso);text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap;padding:8px 0}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--ivory);font-weight:600;font-size:14px;display:grid;place-items:center}
+code{font:600 14px ui-monospace,Menlo,monospace;background:var(--ivory-deep);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice{text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;background:var(--ivory);padding:24px 22px}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--gold);background:#FBF8EE}
+.choice h3{font-size:21px;color:var(--forest);margin-bottom:6px}
+.choice p{margin:0;color:var(--soft);font-size:14px}
+.out{border:1.5px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.out h3{font-size:20px;color:var(--forest);margin-bottom:8px}.out p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.count{display:inline-block;margin-top:12px;background:var(--ivory-deep);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--forest)}
+.credit{font-size:13px;color:var(--soft);margin:16px 0 0}
+.status{min-height:24px;margin:10px 0 0;font-weight:600;color:var(--forest);font-size:14px;text-align:center}
+@media(max-width:560px){.wrap{padding:28px 16px 40px}h1{font-size:30px}.card{padding:26px 18px}.choices{grid-template-columns:1fr}.btn{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" fill="#B8A050"/></svg></div>
+<p class="eyebrow">introduce yourself</p>
+<h1>Write Your Business Bio</h1>
+<p class="subhead">Choose a bio, answer a few small questions, and leave with a draft plus a prompt to polish it.</p>
+<div class="divider"></div>
+<div class="rail" id="rail" role="img"></div>
+<section class="step"><div class="card">
+<span class="step-label">step one</span>
+<h2>Choose Your Bio</h2>
+<p class="intro">You can come back and make the other one too.</p>
+<div class="choices"><button class="choice" type="button" data-kind="story" aria-pressed="false"><h3>Your Six-Part Bio</h3><p>For your website, LinkedIn, podcasts, and speaker introductions.</p></button><button class="choice" type="button" data-kind="insta" aria-pressed="false"><h3>Your Instagram Bio</h3><p>For your profile, with a live character count.</p></button></div><p class="credit">The six-part bio is based on Daniel Priestley’s Social Pitch framework: Name, Same, Fame, Pain, Aim, and Game.</p>
+
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step two</span>
+<h2><span id="t2">Tell Your Story</span></h2>
+<p class="intro"><span id="intro2"></span></p>
+<div id="fs"><div class="field"><label for="s1">Name</label><small>Who are you? Add your title and business.</small><input type="text" id="s1" placeholder="e.g. I’m Maya Rivers, founder of Rivers Studio" autocomplete="off"></div><div class="field"><label for="s2">Same</label><small>What do you do, in words anyone would understand?</small><input type="text" id="s2" placeholder="e.g. We design brands for small businesses" autocomplete="off"></div><div class="field"><label for="s3">Fame</label><small>What are you known for? Keep it true and specific.</small><input type="text" id="s3" placeholder="e.g. I’m known for turning messy ideas into clear brands" autocomplete="off"></div><div class="field"><label for="s4">Pain</label><small>Which problem do you solve, and for whom?</small><input type="text" id="s4" placeholder="e.g. I help founders who feel invisible online" autocomplete="off"></div><div class="field"><label for="s5">Aim</label><small>What are you focused on right now?</small><input type="text" id="s5" placeholder="e.g. Right now I’m opening a four-week brand refresh" autocomplete="off"></div><div class="field"><label for="s6">Game</label><small>What is your bigger mission?</small><input type="text" id="s6" placeholder="e.g. My mission is to help women be seen for their real work" autocomplete="off"></div></div><div id="fi" hidden><div class="field"><label for="i1">Username</label><small>Your handle.</small><input type="text" id="i1" placeholder="e.g. @riversstudio" autocomplete="off"></div><div class="field"><label for="i2">Display name</label><small>Your name, plus your topic if it helps a stranger understand you.</small><input type="text" id="i2" placeholder="e.g. Maya Rivers | Brand Design" autocomplete="off"></div><div class="field"><label for="i3">Category</label><small>Optional. Choose one that Instagram offers.</small><input type="text" id="i3" placeholder="e.g. Designer" autocomplete="off"></div><div class="field"><label for="i4">Opening</label><small>A familiar situation, a change people want, or a project only you have.</small><input type="text" id="i4" placeholder="e.g. Your work is good. Let’s make it look that way." autocomplete="off"></div><div class="field"><label for="i5">Reason to follow</label><small>What will people see in your feed?</small><input type="text" id="i5" placeholder="e.g. Weekly brand makeovers" autocomplete="off"></div><div class="field"><label for="i6">Invitation</label><small>Optional. A verb plus what they get.</small><input type="text" id="i6" placeholder="e.g. Get the free brand checklist" autocomplete="off"></div><div class="field"><label for="i7">Destination</label><small>Where does your link go?</small><input type="text" id="i7" placeholder="e.g. riversstudio.com/checklist" autocomplete="off"></div><span class="count" id="igcount" aria-live="polite"></span></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">See my draft</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step three</span>
+<h2>Polish Your Bio</h2>
+<p class="intro">Here is your first draft. Copy the prompt below into your AI when you want help polishing it.</p>
+<div id="draft"></div><div class="prompt" id="p1" tabindex="0" role="region" aria-label="Prompt text"></div>
+<button class="btn btn-full" type="button" data-copy="p1">Copy prompt</button>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button></div>
+</div></section>
+</main>
+<script>
+const steps=[...document.querySelectorAll('.step')],rail=document.getElementById('rail');let cur=0;
+function go(n,focus=true){cur=Math.max(0,Math.min(steps.length-1,n));steps.forEach((s,i)=>s.classList.toggle('active',i===cur));rail.innerHTML=steps.map((_,i)=>`<div class="dot ${i===cur?'active':i<cur?'done':''}"></div>`).join('');rail.setAttribute('aria-label',`Step ${cur+1} of ${steps.length}`);document.dispatchEvent(new CustomEvent('step',{detail:cur}));if(focus){const h=steps[cur].querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}}
+async function copyText(t){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)return true;try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-copy]');if(!b)return;if(b.dataset.copy){const p=document.getElementById(b.dataset.copy);const ok=await copyText(p.textContent);const l=b.dataset.label||(b.dataset.label=b.textContent);if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied!':'Selected, now press copy';setTimeout(()=>b.textContent=l,2000);return}go(cur+(b.dataset.go==='next'?1:b.dataset.go==='back'?-1:0)) });
+go(0,false);
+
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim();let kind='';
+const S=[["s1", "Name"], ["s2", "Same"], ["s3", "Fame"], ["s4", "Pain"], ["s5", "Aim"], ["s6", "Game"]],I=[["i1", "Username"], ["i2", "Display name"], ["i3", "Category"], ["i4", "Opening"], ["i5", "Reason to follow"], ["i6", "Invitation"], ["i7", "Destination"]];
+document.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{kind=c.dataset.kind;document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',x===c));$('fs').hidden=kind!=='story';$('fi').hidden=kind!=='insta';$('t2').textContent=kind==='story'?'Tell Your Story':'Fill in Your Profile';$('intro2').textContent=kind==='story'?'Write one short sentence for each part.':'Your opening, reason to follow, and invitation share Instagram’s 150-character bio.';go(1)}));
+const dot=s=>s&&(/[.!?…]["”’]?$/.test(s)?s:s+'.');
+const chars=s=>[...s].length;
+const igbio=()=>['i4','i5','i6'].map(val).filter(Boolean).join('\n');
+function live(){const n=chars(igbio());$('igcount').textContent=`${n} of 150 characters`+(n>150?`, trim ${n-150}`:'')}
+['i4','i5','i6'].forEach(i=>$(i).addEventListener('input',live));live();
+function notes(F,blank){return F.map(([id,l])=>`${l}: ${val(id)||blank(l)}`).join('\n')}
+function build(){
+ if(kind==='story'){
+  const full=S.map(([id])=>dot(val(id))).filter(Boolean).join(' '),short=S.filter(([,l])=>l!=='Pain').map(([id])=>dot(val(id))).filter(Boolean).join(' ');
+  $('draft').innerHTML='';add('Full bio',full||'Go back and add your answers to see your draft.');if(short&&val('s4'))add('Short bio',short);
+  $('p1').textContent=`Please help me polish my bio. Use my notes below, plus what you already know about me from my AI Master Key™.\n\nMY NOTES\n${notes(S,()=>'[blank, please ask me]')}\n\nWHAT EACH PART MEANS\nName: who I am and what my business is called\nSame: the familiar category I belong to, in simple words\nFame: what I am known for, using only true and specific proof\nPain: the problem I solve and who has it\nAim: what I am focused on now\nGame: the bigger mission behind my work\n\nPLEASE WRITE\n1. A full bio that uses all six parts\n2. A short bio that leaves out Pain\n3. A one-sentence introduction\n4. A LinkedIn headline\n5. A third-person speaker introduction\n\nRULES\n- Ask me about anything blank or unclear, one question at a time, before you write.\n- Never invent credentials, numbers, clients, or results.\n- Keep it clear, warm, and conversational, and keep my own phrases where you can.\n- Tell me which claims need proof.`;
+ }else{
+  const b=igbio(),n=chars(b);$('draft').innerHTML='';
+  add(val('i2')||'Your display name',[val('i1'),val('i3')].filter(Boolean).join('\n'),b||'Go back and add your answers to see your bio.',val('i7'),`${n} of 150 characters`+(n>150?`, trim ${n-150}`:''));
+  const opt={Category:1,Invitation:1};
+  $('p1').textContent=`Please help me polish my Instagram profile. Use my notes below, plus what you already know about me from my AI Master Key™.\n\nMY NOTES\n${notes(I,l=>opt[l]?'Not used':'Awaiting confirmation')}\n\nPLEASE DO THIS\n1. Ask me about anything marked Awaiting confirmation, one question at a time.\n2. Give me three versions of my profile, with every field above in the same order.\n3. Keep the opening, reason to follow, and invitation together within 150 characters, counting spaces, emojis, and line breaks. Show me the count.\n\nRULES\n- Read the display name and bio together and remove anything that repeats.\n- If the same bio could fit someone else’s account, make the example more specific to me.\n- Never invent credentials, numbers, or results.\n- Keep it clear and warm, and keep my own phrases where you can.`;
+ }}
+function add(h,...ps){const d=document.createElement('div');d.className='out';const t=document.createElement('h3');t.textContent=h;d.append(t);ps.filter(Boolean).forEach((p,i)=>{const e=document.createElement('p');e.textContent=p;if(/^\d+ of 150/.test(p))e.className='count';else if(i)e.style.marginTop='10px';d.append(e)});$('draft').append(d)}
+document.addEventListener('step',e=>{if(e.detail===2)build()});
+</script>
+</body>
+</html>
