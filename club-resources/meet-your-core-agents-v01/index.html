@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Meet Your Four Core Agents | AI Master Key™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F6F2;--ivory-deep:#F0EEE7;--espresso:#1D1311;--gold:#B8A050;--gold-soft:#D8C98A;--forest:#203226;--line:#E3DFD3;--white:#fff;--soft:#5b5650;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;background:#fff}
+body{color:var(--espresso);font-family:'Montserrat',sans-serif;font-weight:500;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 48px}
+.crest{text-align:center;margin-bottom:12px;line-height:0}.crest svg{width:26px;height:26px}
+.eyebrow{text-align:center;font-family:'Dancing Script',cursive;font-weight:600;color:var(--gold);font-size:24px;margin:0 0 2px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;margin:0}
+h1{text-align:center;font-size:38px;line-height:1.2;letter-spacing:.5px;margin-bottom:8px}
+.subhead{text-align:center;color:var(--soft);max-width:500px;margin:0 auto 26px}
+.divider{width:64px;height:1.5px;background:var(--gold);margin:0 auto 26px}
+.rail{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dot.active{background:var(--gold);transform:scale(1.3)}.dot.done{background:var(--forest)}
+.step{display:none}.step.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 30px}
+.step-label{font-family:'Eyesome Script','Dancing Script',cursive;font-size:33px;line-height:1.2;display:block;margin-bottom:14px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;outline:none}
+.intro{color:var(--soft);margin:0 0 22px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{border-radius:8px;padding:13px 26px;min-height:46px;font:600 12px 'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:var(--espresso);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:active{transform:scale(.98)}.btn-ghost{background:transparent}.btn-full{width:100%}
+.btn:hover{border-color:var(--espresso)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px}
+.field small{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;font:500 15px/1.5 'Montserrat',sans-serif;background:var(--ivory);color:var(--espresso);resize:vertical}
+.field textarea{min-height:58px}
+.field input::placeholder,.field textarea::placeholder{color:#7d776c}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.btn:focus-visible,a:focus-visible,.row:focus-within,.choice:focus-visible,.prompt:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.prompt{background:#FBF8EE;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:18px 20px;margin:0 0 16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow-y:auto}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;background:var(--ivory)}
+.row input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid var(--gold);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}
+.row input:checked{background:var(--gold)}.row input:checked::after{content:"";width:5px;height:10px;border:solid var(--espresso);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row .t{flex:1}.row b{display:block;font-weight:600}.row span span{font-size:13px;color:var(--soft)}
+.row a{font-weight:600;color:var(--espresso);text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap;padding:8px 0}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--ivory);font-weight:600;font-size:14px;display:grid;place-items:center}
+code{font:600 14px ui-monospace,Menlo,monospace;background:var(--ivory-deep);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice{text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;background:var(--ivory);padding:24px 22px}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--gold);background:#FBF8EE}
+.choice h3{font-size:21px;color:var(--forest);margin-bottom:6px}
+.choice p{margin:0;color:var(--soft);font-size:14px}
+.out{border:1.5px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.out h3{font-size:20px;color:var(--forest);margin-bottom:8px}.out p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.count{display:inline-block;margin-top:12px;background:var(--ivory-deep);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--forest)}
+.credit{font-size:13px;color:var(--soft);margin:16px 0 0}
+.status{min-height:24px;margin:10px 0 0;font-weight:600;color:var(--forest);font-size:14px;text-align:center}
+@media(max-width:560px){.wrap{padding:28px 16px 40px}h1{font-size:30px}.card{padding:26px 18px}.choices{grid-template-columns:1fr}.btn{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mini{margin-bottom:22px}.mini h3{font:700 14px 'Montserrat',sans-serif;color:var(--forest);margin-bottom:8px}
+.mini .prompt{margin-bottom:10px;padding:14px 18px}.mini:last-of-type{margin-bottom:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pill{font:600 13px 'Montserrat',sans-serif;color:var(--espresso);background:var(--ivory);border:1.5px solid var(--line);border-radius:30px;padding:9px 16px;min-height:44px;cursor:pointer}
+.pill:hover{border-color:var(--gold)}.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.pill:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.tip{color:var(--soft);font-size:14px;margin:14px 0 22px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:var(--ivory);border:1.5px solid var(--line);border-radius:14px;padding:20px 18px}
+.tile svg{width:30px;height:30px;display:block;margin-bottom:12px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{font-size:21px;color:var(--forest);line-height:1.25;margin-bottom:2px}.tile .role{font:600 12px 'Montserrat',sans-serif;letter-spacing:.04em;color:#7A6524;margin:0 0 8px}.tile p{margin:0;font-size:14px;color:var(--soft)}
+.map{list-style:none;margin:0 0 20px;padding:0}.map li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:12px 2px;border-bottom:1px solid var(--line)}.map li span{color:var(--soft)}
+@media(max-width:420px){.team{grid-template-columns:1fr}}@media(max-width:560px){.tile{padding:16px 14px}.map li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" fill="#B8A050"/></svg></div>
+<p class="eyebrow">your ai support team</p>
+<h1>Meet Your Four Core Agents</h1>
+<p class="subhead">Four helpers that keep your AI Master Key™ named, sorted, tagged, and easy to search.</p>
+<div class="divider"></div>
+<div class="rail" id="rail" role="img"></div>
+<section class="step"><div class="card">
+<span class="step-label">step one</span>
+<h2>Meet the Team</h2>
+<p class="intro">Each agent has one clear job.</p>
+<div class="team"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><h3>1. Reggie</h3><p class="role">Renames</p><p>She gives every file a clear name, so you know what it is without opening it.</p></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13h6M12.5 10.5L15 13l-2.5 2.5"/></svg><h3>2. Regina</h3><p class="role">Moves</p><p>She takes new files from your file depository to the folder where they belong.</p></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.4"/></svg><h3>3. Martha</h3><p class="role">Tags</p><p>She adds properties and tags to your notes, so your AI can find them.</p></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><h3>4. Sherlock</h3><p class="role">Finds</p><p>Ask for any file, quote, or lesson, and you get the exact words and where they live.</p></div></div><p class="tip" style="margin-bottom:0">Set them up in this order, because each one builds on the work of the one before.</p>
+<div class="nav-row"><span></span><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step two</span>
+<h2>Get to Know Them</h2>
+<p class="intro">Tap a name to see how that agent helps you.</p>
+<div class="pills" role="group" aria-label="Choose an agent"><button class="pill" type="button" data-ag="0" aria-pressed="true">Reggie</button><button class="pill" type="button" data-ag="1" aria-pressed="false">Regina</button><button class="pill" type="button" data-ag="2" aria-pressed="false">Martha</button><button class="pill" type="button" data-ag="3" aria-pressed="false">Sherlock</button></div><div data-card="0"><ul class="map"><li><b>What she does</b><span>She shows you a preview of the new names and waits for your okay.</span></li><li><b>Safe with you</b><span>She never moves, deletes, or edits what is inside a file.</span></li><li><b>Name in the files</b><span>File Renaming Agent</span></li></ul><div class="mini"><h3>Try this once Reggie is set up</h3><div class="prompt" id="a0" tabindex="0" role="region" aria-label="Prompt text">Reggie, please look at [file name] in [folder]. Show me a preview of a better name, and wait for my okay before you rename it.</div>
+<button class="btn btn-full" type="button" data-copy="a0">Copy prompt</button></div></div><div data-card="1" hidden><ul class="map"><li><b>What she does</b><span>She moves only what you drop into your file depository.</span></li><li><b>Safe with you</b><span>She never deletes, renames, or rewrites a file.</span></li><li><b>Name in the files</b><span>Transporter • File Navigator</span></li></ul><div class="mini"><h3>Try this once Regina is set up</h3><div class="prompt" id="a1" tabindex="0" role="region" aria-label="Prompt text">Regina, I just dropped [new file name] into my file depository. Please move it to the right folder in my AI Master Key™ and tell me where it went.</div>
+<button class="btn btn-full" type="button" data-copy="a1">Copy prompt</button></div></div><div data-card="2" hidden><ul class="map"><li><b>What she does</b><span>She works on the Markdown (.md) notes in your Key and shows you a preview first.</span></li><li><b>Safe with you</b><span>She never touches the body of a note, and she never renames or moves it.</span></li><li><b>Name in the files</b><span>Schema • Metadata Steward</span></li></ul><div class="mini"><h3>Try this once Martha is set up</h3><div class="prompt" id="a2" tabindex="0" role="region" aria-label="Prompt text">Martha, please look at [file name]. It doesn’t have properties yet, so show me a preview of the properties and tags you’d add, and wait for my okay.</div>
+<button class="btn btn-full" type="button" data-copy="a2">Copy prompt</button></div></div><div data-card="3" hidden><ul class="map"><li><b>What Sherlock does</b><span>Sherlock searches your Key and the tools you connect.</span></li><li><b>Safe with you</b><span>Your files are never changed, moved, or shared.</span></li><li><b>Name in the files</b><span>Phrase and File Finder</span></li></ul><div class="mini"><h3>Try this once Sherlock is set up</h3><div class="prompt" id="a3" tabindex="0" role="region" aria-label="Prompt text">Sherlock, I’m looking for a file that has the word [word] in it, and maybe [second word]. Please list the file names and the folders they live in.</div>
+<button class="btn btn-full" type="button" data-copy="a3">Copy prompt</button></div></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step three</span>
+<h2>Download Your Agents</h2>
+<p class="intro">The four downloads are right below this guide.</p>
+<ol class="steps"><li>Download all four files.</li><li>Double-click each zip file to open it. On Windows, right-click it and choose <b>Extract All</b>.</li><li>Keep the open folders and delete the zip files, because your AI cannot read a zip.</li><li>Move the four folders into your AI Master Key™, inside <b>Context Intelligence</b>, then <b>AI Teams</b>.</li></ol><p class="tip" style="margin-bottom:0">Each folder should show a file called <code>AGENTS.md</code>. When you see it, you are ready for the setup guide at the bottom of this lesson.</p>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button></div>
+</div></section>
+</main>
+<script>
+const steps=[...document.querySelectorAll('.step')],rail=document.getElementById('rail');let cur=0;
+function go(n,focus=true){cur=Math.max(0,Math.min(steps.length-1,n));steps.forEach((s,i)=>s.classList.toggle('active',i===cur));rail.innerHTML=steps.map((_,i)=>`<div class="dot ${i===cur?'active':i<cur?'done':''}"></div>`).join('');rail.setAttribute('aria-label',`Step ${cur+1} of ${steps.length}`);document.dispatchEvent(new CustomEvent('step',{detail:cur}));if(focus){const h=steps[cur].querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}}
+async function copyText(t){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)return true;try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-copy]');if(!b)return;if(b.dataset.copy){const p=document.getElementById(b.dataset.copy);const ok=await copyText(p.textContent);const l=b.dataset.label||(b.dataset.label=b.textContent);if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied!':'Selected, now press copy';setTimeout(()=>b.textContent=l,2000);return}go(cur+(b.dataset.go==='next'?1:b.dataset.go==='back'?-1:0)) });
+go(0,false);
+const ag=[...document.querySelectorAll('[data-ag]')];ag.forEach(b=>b.addEventListener('click',()=>{ag.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-card]').forEach(c=>c.hidden=c.dataset.card!==b.dataset.ag)}));
+</script>
+</body>
+</html>
