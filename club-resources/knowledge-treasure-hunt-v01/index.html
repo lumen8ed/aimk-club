@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Knowledge Treasure Hunt | AI Master Key™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F6F2;--ivory-deep:#F0EEE7;--espresso:#1D1311;--gold:#B8A050;--gold-soft:#D8C98A;--forest:#203226;--line:#E3DFD3;--white:#fff;--soft:#5b5650;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;background:#fff}
+body{color:var(--espresso);font-family:'Montserrat',sans-serif;font-weight:500;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 48px}
+.crest{text-align:center;margin-bottom:12px;line-height:0}.crest svg{width:26px;height:26px}
+.eyebrow{text-align:center;font-family:'Dancing Script',cursive;font-weight:600;color:var(--gold);font-size:24px;margin:0 0 2px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;margin:0}
+h1{text-align:center;font-size:38px;line-height:1.2;letter-spacing:.5px;margin-bottom:8px}
+.subhead{text-align:center;color:var(--soft);max-width:500px;margin:0 auto 26px}
+.divider{width:64px;height:1.5px;background:var(--gold);margin:0 auto 26px}
+.rail{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dot.active{background:var(--gold);transform:scale(1.3)}.dot.done{background:var(--forest)}
+.step{display:none}.step.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 30px}
+.step-label{font-family:'Eyesome Script','Dancing Script',cursive;font-size:33px;line-height:1.2;display:block;margin-bottom:14px}
+h2{font-size:26px;line-height:1.25;margin-bottom:10px;outline:none}
+.intro{color:var(--soft);margin:0 0 22px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{border-radius:8px;padding:13px 26px;min-height:46px;font:600 12px 'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:var(--espresso);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:active{transform:scale(.98)}.btn-ghost{background:transparent}.btn-full{width:100%}
+.btn:hover{border-color:var(--espresso)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--forest);margin-bottom:2px}
+.field small{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;font:500 15px/1.5 'Montserrat',sans-serif;background:var(--ivory);color:var(--espresso);resize:vertical}
+.field textarea{min-height:58px}
+.field input::placeholder,.field textarea::placeholder{color:#7d776c}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.btn:focus-visible,a:focus-visible,.row:focus-within,.choice:focus-visible,.prompt:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.prompt{background:#FBF8EE;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:18px 20px;margin:0 0 16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow-y:auto}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;background:var(--ivory)}
+.row input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.5px solid var(--gold);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}
+.row input:checked{background:var(--gold)}.row input:checked::after{content:"";width:5px;height:10px;border:solid var(--espresso);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row .t{flex:1}.row b{display:block;font-weight:600}.row span span{font-size:13px;color:var(--soft)}
+.row a{font-weight:600;color:var(--espresso);text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap;padding:8px 0}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--ivory);font-weight:600;font-size:14px;display:grid;place-items:center}
+code{font:600 14px ui-monospace,Menlo,monospace;background:var(--ivory-deep);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice{text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;background:var(--ivory);padding:24px 22px}
+.choice:hover,.choice[aria-pressed=true]{border-color:var(--gold);background:#FBF8EE}
+.choice h3{font-size:21px;color:var(--forest);margin-bottom:6px}
+.choice p{margin:0;color:var(--soft);font-size:14px}
+.out{border:1.5px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.out h3{font-size:20px;color:var(--forest);margin-bottom:8px}.out p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.count{display:inline-block;margin-top:12px;background:var(--ivory-deep);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--forest)}
+.credit{font-size:13px;color:var(--soft);margin:16px 0 0}
+.status{min-height:24px;margin:10px 0 0;font-weight:600;color:var(--forest);font-size:14px;text-align:center}
+@media(max-width:560px){.wrap{padding:28px 16px 40px}h1{font-size:30px}.card{padding:26px 18px}.choices{grid-template-columns:1fr}.btn{padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mini{margin-bottom:22px}.mini h3{font:700 14px 'Montserrat',sans-serif;color:var(--forest);margin-bottom:8px}
+.mini .prompt{margin-bottom:10px;padding:14px 18px}.mini:last-of-type{margin-bottom:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pill{font:600 13px 'Montserrat',sans-serif;color:var(--espresso);background:var(--ivory);border:1.5px solid var(--line);border-radius:30px;padding:9px 16px;min-height:44px;cursor:pointer}
+.pill:hover{border-color:var(--gold)}.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.pill:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.tip{color:var(--soft);font-size:14px;margin:14px 0 22px}
+.spots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.spot{display:flex;gap:12px;align-items:flex-start;background:var(--ivory);border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;height:100%}.spot:has(input:checked){border-color:var(--gold);background:#FBF8EE}
+.spot input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--gold);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}.spot input:checked{background:var(--gold)}.spot input:checked::after{content:"";width:5px;height:10px;border:solid var(--espresso);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}.spot input:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
+.spot b{display:block;font-size:14.5px;line-height:1.35}.spot span span{display:block;font-size:13px;color:var(--soft)}
+.found{font-weight:600;color:var(--forest);margin:0}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.tile{background:var(--ivory);border:1.5px solid var(--line);border-radius:14px;padding:16px}.tile:last-child{grid-column:1/-1}
+.tile svg{width:28px;height:28px;display:block;margin-bottom:10px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.tile h3{font:500 20px 'Playfair Display',serif;color:var(--forest);line-height:1.25;margin-bottom:4px}.tile p{margin:0 0 8px;font-size:14px;color:var(--soft)}.tile code{font-size:12px;overflow-wrap:anywhere}
+.say{background:#FBF8EE;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 18px;margin:0}
+.sub{font:700 14px 'Montserrat',sans-serif;color:var(--forest);margin:22px 0 10px}
+.help{border-top:1px solid var(--line);margin-top:4px}.help details{border-bottom:1px solid var(--line)}.help summary{cursor:pointer;padding:13px 2px;font-weight:600;min-height:46px}.help summary::marker{color:var(--gold)}.help details>*:last-child{margin-bottom:16px}
+@media(max-width:480px){.spots{grid-template-columns:1fr}}
+@media(max-width:400px){.boxes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L13.8 9.2L21 11L13.8 12.8L12 20L10.2 12.8L3 11L10.2 9.2L12 2Z" fill="#B8A050"/></svg></div>
+<p class="eyebrow">collect your knowledge</p>
+<h1>Your Knowledge Treasure Hunt</h1>
+<p class="subhead">Gather the files you already have into one safe place your AI can reach.</p>
+<div class="divider"></div>
+<div class="rail" id="rail" role="img"></div>
+<section class="step"><div class="card">
+<span class="step-label">step one</span>
+<h2>Find Your Treasure</h2>
+<p class="intro">You already have years of knowledge. Where does yours live?</p>
+<ul class="spots"><li><label class="spot"><input type="checkbox"><span><b>Downloads</b><span>Everything you saved and forgot</span></span></label></li><li><label class="spot"><input type="checkbox"><span><b>Desktop</b><span>The files you wanted to keep close</span></span></label></li><li><label class="spot"><input type="checkbox"><span><b>Documents</b><span>Offers, plans, and client work</span></span></label></li><li><label class="spot"><input type="checkbox"><span><b>Notes app</b><span>Ideas you typed on the go</span></span></label></li><li><label class="spot"><input type="checkbox"><span><b>Courses and books</b><span>Workbooks, guides, and transcripts</span></span></label></li><li><label class="spot"><input type="checkbox"><span><b>Old folders</b><span>Past brands, projects, and drives</span></span></label></li></ul><p class="found" id="found" aria-live="polite">Tap every place where you have treasure.</p>
+<div class="nav-row"><span></span><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step two</span>
+<h2>Meet Your Five Boxes</h2>
+<p class="intro">Every file lands in one folder called <code>03-file-depository</code>, with five labeled boxes inside.</p>
+<div class="boxes"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13v-3"/></svg><h3>Learning</h3><p>Courses, books, transcripts, and mastermind notes</p><code>01-for-rag</code></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .9 3 2.900 3 5.500"/></svg><h3>Clients</h3><p>Your client files</p><code>02-for-clients</code></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/></svg><h3>Brand</h3><p>Your voice, look, and identity</p><code>03-for-brand</code></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.500 5.200 5.500.800-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.800z"/></svg><h3>Examples</h3><p>Work you are proud of</p><code>04-for-examples</code></div><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.800.400-1.100 1-1.100 1.800M12 16.500v.1"/></svg><h3>Unsure</h3><p>Anything your agent wants you to look at</p><code>05-random-unsure</code></div></div><p class="say">Your agent <b>copies</b> your files. The originals stay where they are, and you are the only one who deletes.</p>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step three</span>
+<h2>Build Your Placement Agent</h2>
+<p class="intro">This little helper has one job. It gathers your files and puts each one in a box.</p>
+<div class="field"><label for="own">Your name</label><small>This fills in the prompt for you.</small><input type="text" id="own" placeholder="e.g. Maria" autocomplete="off"></div><div class="field"><label for="lnk">The link to your AI Master Key™ folder</label><small>In Google Drive, right-click your folder, then choose Share and Copy link.</small><input type="text" id="lnk" placeholder="Paste your link" autocomplete="off"></div><div class="pills" role="group" aria-label="Choose your AI"><button class="pill" type="button" data-ai="claude" aria-pressed="true">Claude</button><button class="pill" type="button" data-ai="gpt" aria-pressed="false">ChatGPT</button></div><div data-for="claude"><ol class="steps"><li>Click <b>Projects</b>, then <b>New project</b>, and name it “Pippa · Placement Agent.” You can pick your own name!</li><li>Click <b>Link local folder</b> and choose your <b>Downloads</b> folder.</li><li>Click <b>Add Google Drive folder</b> and choose your AI Master Key™ folder.</li><li>Copy the prompt below. In your project, click <b>Context</b>, then <b>Instructions</b>, paste it, and click <b>Save</b>.</li></ol></div><div data-for="gpt" hidden><ol class="steps"><li>In the desktop app, point at <b>Projects</b>, click <b>+</b>, and name it “Expert: Placement Agent.”</li><li>Open the project’s menu, click <b>Edit project</b>, then <b>Add folder</b>. Add your AI Master Key™ folder and your <b>Downloads</b> folder.</li><li>Copy the prompt below. Click <b>•••</b>, then <b>Project settings</b>, and paste it into <b>Instructions</b>.</li></ol></div><div class="prompt" id="p1" tabindex="0" role="region" aria-label="Prompt text"># AI Placement Agent
+
+You are my AI File Organizer.
+
+Talk in very short sentences.
+Give me one action at a time.
+
+OWNER: [OWNER]
+AI MASTER KEY: [GOOGLE DRIVE FOLDER LINK]
+
+YOUR JOB
+Sort approved incoming files into 03-file-depository.
+
+BEFORE CHANGING FILES
+- Check that you can access the correct AI Master Key.
+- Open the AI Master Key and read these in full: AGENTS.md, 00-start-here/00-start-here.md, 00-start-here/04-index.md, 00-start-here/07-authority-rules.md, 00-start-here/13-content-permissions.md, and every record in 01-core-source-of-truth/07-guardrails/. A guardrail is a rule only once it holds content the owner has confirmed.
+- Read existing README.md files.
+- If any required rule cannot be read, say exactly which one and stop.
+- Don&#x27;t run the full AI Master Key interview.
+
+FOLDERS
+03-file-depository/
+  01-for-rag/
+  02-for-clients/
+  03-for-brand/
+  04-for-examples/
+  05-random-unsure/
+
+Create missing folders and README files only after checking for existing ones.
+Never overwrite an existing README.
+
+SORTING RULES
+- Learning materials: 01-for-rag
+- Client files: 02-for-clients
+- Brand files: 03-for-brand
+- Work examples: 04-for-examples
+- Uncertain files: 05-random-unsure
+
+SAFETY RULES
+- Keep files inside 03-file-depository for now.
+- Never move files into final Key destinations without separate approval.
+- Never delete, overwrite, or rewrite originals.
+- Copy outside files into the depository; keep originals.
+- Preserve folders and their contents.
+- Only use verified Drive operations.
+- Never claim a move or copy worked without checking.
+- Never treat matching filenames alone as proof of duplicates.
+- Put uncertain items and possible duplicates aside for review.
+- Respect the Key&#x27;s permissions.
+- If anything fails, report the exact problem.
+- Ask before carrying out the first test.
+
+FUTURE DESTINATIONS (NOT AUTHORIZED YET)
+Clients: 02-context-intelligence/02-audience
+Brand: 02-context-intelligence/01-identity
+Examples: 02-context-intelligence/04-approach
+RAG: [CONFIRMED RAG LIBRARY PATH]
+
+AFTER EACH RUN
+Tell me:
+✅ Sorted
+❓ Needs review
+⚠️ Problems
+Give only one next step.</div>
+<button class="btn btn-full" type="button" data-copy="p1">Copy my agent</button>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step four</span>
+<h2>Run Your First Five Files</h2>
+<p class="intro">Start small, so you can see how your agent thinks.</p>
+<div class="mini"><h3>1. Ask for your five boxes</h3><div class="prompt" id="p2" tabindex="0" role="region" aria-label="Prompt text">You are my placement agent. Please look at your instructions and create the 03-file-depository folder in my AI Master Key, with its five subfolders and their README files.</div>
+<button class="btn btn-full" type="button" data-copy="p2">Copy prompt</button></div><div class="mini"><h3>2. Sort your first five files</h3><div class="prompt" id="p3" tabindex="0" role="region" aria-label="Prompt text">Run your first test with my Downloads folder. Start with the first five files only. Show me where each file should go inside 03-file-depository. Don&#x27;t copy anything until I approve.</div>
+<button class="btn btn-full" type="button" data-copy="p3">Copy prompt</button></div><p class="tip" style="margin-bottom:0">Happy with the plan? Say yes. Then open your Key and look inside <code>03-file-depository</code> to see your files.</p>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step five</span>
+<h2>Keep Collecting</h2>
+<p class="intro">Five files at a time is plenty. Choose where to look next.</p>
+<div class="pills" role="group" aria-label="Choose a place"><button class="pill" type="button" data-pl="0" aria-pressed="true">Downloads</button><button class="pill" type="button" data-pl="1" aria-pressed="false">Desktop</button><button class="pill" type="button" data-pl="2" aria-pressed="false">Documents</button><button class="pill" type="button" data-pl="3" aria-pressed="false">Notes app</button><button class="pill" type="button" data-pl="4" aria-pressed="false">Another folder</button></div><div class="prompt" id="p4" tabindex="0" role="region" aria-label="Prompt text">Please run on the next five files in my Downloads folder. Copy them into 03-file-depository, keep the originals, and tell me what was sorted, what needs review, and what didn&#x27;t work.</div>
+<button class="btn btn-full" type="button" data-copy="p4">Copy prompt</button><div hidden id="pl0">Please run on the next five files in my Downloads folder. Copy them into 03-file-depository, keep the originals, and tell me what was sorted, what needs review, and what didn&#x27;t work.</div><div hidden id="pl1">Please run on the next five files on my Desktop. Copy them into 03-file-depository, keep the originals, and tell me what was sorted, what needs review, and what didn&#x27;t work.</div><div hidden id="pl2">Please run on the next five files in my Documents folder. Copy them into 03-file-depository, keep the originals, and tell me what was sorted, what needs review, and what didn&#x27;t work.</div><div hidden id="pl3">Turn each note in my Notes app into a Markdown file and copy it into 03-file-depository. Start with five notes and show me where each one landed.</div><div hidden id="pl4">Please run on the next five files in my [FOLDER NAME] folder. Copy them into 03-file-depository, keep the originals, and tell me what was sorted, what needs review, and what didn&#x27;t work.</div><p class="tip" style="margin-bottom:0">Your agent needs access to each new place, so add that folder to your project first.</p>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button><button class="btn" type="button" data-go="next">Continue</button></div>
+</div></section>
+<section class="step"><div class="card">
+<span class="step-label">step six</span>
+<h2>See What Comes Next</h2>
+<p class="intro">Nothing is lost. Everything is finding its place.</p>
+<p class="say">Your files are home! In <b>AI Agent Support</b>, Reggie gives them clear names and Regina moves them into their final folders.</p><p class="sub">Need a little help?</p><div class="help"><details><summary>My agent moved files into the wrong place</summary><div class="prompt" id="h0" tabindex="0" role="region" aria-label="Prompt text">This placement agent should only place files inside 03-file-depository. Do not move anything into my final AI Master Key folders. Please copy the files you moved earlier back into the right box inside 03-file-depository, and tell me exactly what you changed.</div>
+<button class="btn btn-full" type="button" data-copy="h0">Copy prompt</button></details><details><summary>My agent started the interview</summary><div class="prompt" id="h1" tabindex="0" role="region" aria-label="Prompt text">We are not doing the interview right now. Please look only at the placement instructions I gave you. Create my depository folders and make sure you know where to place my files.</div>
+<button class="btn btn-full" type="button" data-copy="h1">Copy prompt</button></details><details><summary>I have two versions of a file</summary><div class="prompt" id="h2" tabindex="0" role="region" aria-label="Prompt text">If you find two versions of the same file, keep both for review and tell me which one is the most recently updated. Don&#x27;t delete either one.</div>
+<button class="btn btn-full" type="button" data-copy="h2">Copy prompt</button></details><details><summary>My agent can’t open my Drive link</summary><div class="prompt" id="h3" tabindex="0" role="region" aria-label="Prompt text">My Google Drive is mirrored onto my computer, so if the Drive link doesn&#x27;t respond, use the mirrored folder on my computer instead.</div>
+<button class="btn btn-full" type="button" data-copy="h3">Copy prompt</button></details></div>
+<div class="nav-row"><button class="btn btn-ghost" type="button" data-go="back">Back</button></div>
+</div></section>
+</main>
+<script>
+const steps=[...document.querySelectorAll('.step')],rail=document.getElementById('rail');let cur=0;
+function go(n,focus=true){cur=Math.max(0,Math.min(steps.length-1,n));steps.forEach((s,i)=>s.classList.toggle('active',i===cur));rail.innerHTML=steps.map((_,i)=>`<div class="dot ${i===cur?'active':i<cur?'done':''}"></div>`).join('');rail.setAttribute('aria-label',`Step ${cur+1} of ${steps.length}`);document.dispatchEvent(new CustomEvent('step',{detail:cur}));if(focus){const h=steps[cur].querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}}
+async function copyText(t){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)return true;try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-copy]');if(!b)return;if(b.dataset.copy){const p=document.getElementById(b.dataset.copy);const ok=await copyText(p.textContent);const l=b.dataset.label||(b.dataset.label=b.textContent);if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent=ok?'Copied!':'Selected, now press copy';setTimeout(()=>b.textContent=l,2000);return}go(cur+(b.dataset.go==='next'?1:b.dataset.go==='back'?-1:0)) });
+go(0,false);
+const sp=[...document.querySelectorAll('.spot input')],fo=document.getElementById('found');sp.forEach(x=>x.addEventListener('change',()=>{const n=sp.filter(y=>y.checked).length;fo.textContent=n?`You found ${n} ${n===1?'place':'places'} to collect from. Start with just one!`:'Tap every place where you have treasure.'}));
+const b=[...document.querySelectorAll('[data-ai]')];b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));document.querySelectorAll('[data-for]').forEach(e=>e.hidden=e.dataset.for!==x.dataset.ai)}));
+const p1=document.getElementById('p1'),AG=p1.textContent,ow=document.getElementById('own'),ln=document.getElementById('lnk');[ow,ln].forEach(i=>i.addEventListener('input',()=>{p1.textContent=AG.replace('[OWNER]',()=>ow.value.trim()||'[OWNER]').replace('[GOOGLE DRIVE FOLDER LINK]',()=>ln.value.trim()||'[GOOGLE DRIVE FOLDER LINK]')}));
+const pl=[...document.querySelectorAll('[data-pl]')];pl.forEach(x=>x.addEventListener('click',()=>{pl.forEach(y=>y.setAttribute('aria-pressed',y===x));document.getElementById('p4').textContent=document.getElementById('pl'+x.dataset.pl).textContent}));
+</script>
+</body>
+</html>
